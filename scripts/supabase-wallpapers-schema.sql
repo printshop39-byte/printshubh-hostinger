@@ -59,6 +59,11 @@ begin
   return new;
 end $$;
 
+-- Pin the search_path (Supabase Security Advisor: "Function Search Path
+-- Mutable"). now() is in pg_catalog, which is always searched, so the trigger
+-- behaves exactly as before. Applied to the live DB by the owner 2026-11-30.
+alter function public.printshubh_wallpaper_touch() set search_path = '';
+
 drop trigger if exists printshubh_wallpaper_categories_touch on public.printshubh_wallpaper_categories;
 create trigger printshubh_wallpaper_categories_touch
   before update on public.printshubh_wallpaper_categories
