@@ -91,7 +91,7 @@ export function DesignDetail({
               <DesignEnquiryCta href={enquiryUrl} label={`Enquire about ${design.id} on WhatsApp`} />
             </div>
             <p className="mt-3 text-xs font-semibold leading-5 text-slate-500">
-              This is a preview image. Final colours, size and material are confirmed with you on WhatsApp before
+              This is an AI-assisted design preview. Final colours, size and material are confirmed with you on WhatsApp before
               printing.{" "}
               <Link href="/wallpaper-terms" className="text-brand-navy underline underline-offset-2">
                 Wallpaper order terms

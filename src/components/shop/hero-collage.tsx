@@ -65,7 +65,7 @@ export function HeroCollage({ designs }: { designs: PublicDesign[] }) {
         {c && <Tile design={c} sizes="(min-width:1024px) 22vw, 50vw" />}
       </div>
       <p className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1.5 text-[12px] font-semibold leading-5 text-slate-300">
-        <span>Design previews from the PRINTSHUBH catalogue, including Madhubani-inspired and Pichwai-inspired designs.</span>
+        <span>AI-assisted design previews from the PRINTSHUBH catalogue, including Madhubani-inspired and Pichwai-inspired designs.</span>
         <Link
           href={catalogueUrl()}
           className="inline-flex shrink-0 items-center gap-1.5 font-black text-brand-gold-light transition hover:text-white"

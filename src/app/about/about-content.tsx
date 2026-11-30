@@ -37,6 +37,7 @@ type Copy = {
   whoBody: string;
   printHeading: string;
   printItems: string[];
+  designsNote: string;
   cadHeading: string;
   cadBody: string;
   orderHeading: string;
@@ -69,6 +70,8 @@ const copy: Copy = {
     "Vinyl printing",
     "Custom visual products, made to your size and design",
   ],
+  designsNote:
+    "The wallpaper and wall-art designs featured on this website are AI-assisted digital artworks created by PRINTSHUBH. Customers can also choose to print their own photographs or artwork, subject to applicable usage rights and permissions.",
   cadHeading: "CAD and technical plotting",
   cadBody:
     "AutoCAD architectural and structural plans, printed large. Send your file, the size and the number of copies on WhatsApp, and we confirm what works before any work starts.",
@@ -124,6 +127,7 @@ function AboutBody() {
 
       <LegalSection heading={c.printHeading}>
         <LegalList items={c.printItems} />
+        <p className="mt-3">{c.designsNote}</p>
       </LegalSection>
 
       <LegalSection heading={c.cadHeading}>

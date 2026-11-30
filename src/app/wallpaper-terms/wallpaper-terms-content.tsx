@@ -53,7 +53,8 @@ function WallpaperTermsBody() {
 
       <LegalSection heading="3. Colours and previews">
         <p>
-          Design images on this website and on WhatsApp are previews. Small differences in colour between a phone or
+          Catalogue designs are AI-assisted digital artworks. Design images on this website and on WhatsApp are
+          previews. Small differences in colour between a phone or
           computer screen and the printed wallpaper are normal (screen settings, lighting) and are not treated as
           printing defects.
         </p>

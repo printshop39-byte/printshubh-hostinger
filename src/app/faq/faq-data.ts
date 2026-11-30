@@ -37,7 +37,7 @@ export const faqs: Record<Lang, Qa[]> = {
     },
     {
       q: "Print Collections चे फोटो / सॅम्पल पाहायला मिळतील का?",
-      a: "प्रत्येक Collection पानावर डिझाइन प्रिव्ह्यू दाखवले आहेत. पूर्ण झालेल्या कामाचे फोटो आणि सॅम्पल WhatsApp वर शेअर करता येतात.",
+      a: "प्रत्येक Collection पानावर AI-assisted डिझाइन प्रिव्ह्यू दाखवले आहेत. पूर्ण झालेल्या कामाचे फोटो आणि सॅम्पल WhatsApp वर शेअर करता येतात.",
     },
     {
       q: "ऑर्डर आणि डिलिव्हरी कशी होते?",
@@ -72,7 +72,7 @@ export const faqs: Record<Lang, Qa[]> = {
     },
     {
       q: "Can I see photos or samples of the Print Collections?",
-      a: "Each collection page shows design previews. Photos of finished work and samples can be shared on WhatsApp.",
+      a: "Each collection page shows AI-assisted design previews. Photos of finished work and samples can be shared on WhatsApp.",
     },
     {
       q: "How does ordering and delivery work?",
