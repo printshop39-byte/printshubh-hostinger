@@ -68,7 +68,7 @@ export function HeroCollage({ designs }: { designs: PublicDesign[] }) {
         <span>AI-assisted design previews from the PRINTSHUBH catalogue, including Madhubani-inspired and Pichwai-inspired designs.</span>
         <Link
           href={catalogueUrl()}
-          className="inline-flex shrink-0 items-center gap-1.5 font-black text-brand-gold-light transition hover:text-white"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 font-black text-brand-gold-light transition hover:text-white"
         >
           Browse all designs
           <ArrowRight className="size-3.5" aria-hidden="true" />
