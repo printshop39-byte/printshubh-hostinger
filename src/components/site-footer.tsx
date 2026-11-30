@@ -20,7 +20,7 @@ import { usePathname } from "next/navigation";
 import { Clock, Mail, MapPin, MessageCircle, Navigation, Phone } from "lucide-react";
 import { inquiryCtaClick } from "@/lib/inquiry-form-bus";
 import { buildWhatsAppUrl, WHATSAPP_DISPLAY, WHATSAPP_NUMBER } from "@/lib/whatsapp";
-import { OPENING_HOURS, SHOP_ADDRESS } from "@/lib/shop-profile";
+import { OPENING_HOURS, SHOP_ADDRESS, SOCIAL_LINKS } from "@/lib/shop-profile";
 import { COLLECTIONS } from "@/lib/collections";
 import { isHomePath } from "@/lib/home-path";
 
@@ -46,6 +46,7 @@ const tx = {
   collectionsTitle: "Collections",
   servicesTitle: "Services",
   reachTitle: "Reach Us",
+  followLabel: "Follow PRINTSHUBH",
   studio: [
     { label: "About", href: "/about" },
     { label: "Contact", href: "/contact" },
@@ -214,6 +215,25 @@ export function SiteFooter() {
               <MessageCircle className="size-4" aria-hidden="true" />
               {t.waCta}
             </a>
+            {SOCIAL_LINKS.length > 0 && (
+              <nav aria-label={t.followLabel} className="mt-3">
+                <ul className="flex flex-wrap gap-x-5">
+                  {SOCIAL_LINKS.map((s) => (
+                    <li key={s.url}>
+                      <a
+                        href={s.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex min-h-[44px] items-center text-[15px] text-ivory/80 underline-offset-4 transition hover:text-brand-gold hover:underline"
+                      >
+                        {s.label}
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </nav>
+            )}
           </div>
         </div>
 

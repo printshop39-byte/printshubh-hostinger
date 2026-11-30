@@ -223,9 +223,15 @@ export const GOOGLE_REVIEWS: GoogleReview[] = [];
  * Only accounts the owner actually controls. An unofficial fan page or a
  * lookalike handle in `sameAs` links the entity to something they cannot
  * vouch for. */
-export const SOCIAL_PROFILES: string[] = [
-  "https://www.instagram.com/printshubh_digital_printing/",
+export const SOCIAL_LINKS: { label: string; url: string }[] = [
+  // Owner confirmed 2026-11-30. Public URLs only (no studio/admin links).
+  { label: "Facebook", url: "https://www.facebook.com/profile.php?id=61586394905997" },
+  { label: "Instagram", url: "https://www.instagram.com/printshubh_digital_printing/" },
+  { label: "YouTube", url: "https://www.youtube.com/channel/UC9vZ8NLZZRKZ80NNZxIdYLw" },
 ];
+
+/* Same accounts as plain URLs for `sameAs`. The footer shows SOCIAL_LINKS. */
+export const SOCIAL_PROFILES: string[] = SOCIAL_LINKS.map((s) => s.url);
 
 /* ── Real shop photographs ─────────────────────────────────────────────
  * Put the actual PrintShubh photos in /public/shop/ and list them here.
