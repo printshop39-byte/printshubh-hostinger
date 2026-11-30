@@ -84,7 +84,7 @@ export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[
           })}
         </ul>
         <p className="mt-4 text-xs font-semibold leading-5 text-slate-500">
-          Design previews from the PRINTSHUBH collection. Final colours, size and material are confirmed on WhatsApp
+          AI-assisted design previews from the PRINTSHUBH collection. Final colours, size and material are confirmed on WhatsApp
           before printing.
         </p>
       </div>

@@ -6,6 +6,7 @@ import { BreadcrumbJsonLd, Breadcrumbs, CatalogueFrame } from "@/components/wall
 import { CatalogueSearch, Pagination, TagChips, withParams } from "@/components/wallpapers/catalogue-controls";
 import { DesignGrid } from "@/components/wallpapers/design-card";
 import { DesignImg } from "@/components/wallpapers/design-image";
+import { AI_CATALOGUE_NOTE } from "@/lib/ai-disclosure";
 import {
   catalogueUrl,
   categoryUrl,
@@ -138,6 +139,7 @@ export default async function WallpapersPage({ searchParams }: { searchParams: S
             ))}
           </ul>
         </nav>
+        <p className="mt-4 text-xs font-semibold leading-5 text-slate-600">{AI_CATALOGUE_NOTE}</p>
 
         {/* ── Search / filter results ─────────────────────────────────────── */}
         {searching && results && (

@@ -5,6 +5,7 @@ import { BreadcrumbJsonLd, Breadcrumbs, CatalogueFrame } from "@/components/wall
 import { CatalogueSearch, Pagination, TagChips, withParams } from "@/components/wallpapers/catalogue-controls";
 import { DesignGrid } from "@/components/wallpapers/design-card";
 import { DesignImg } from "@/components/wallpapers/design-image";
+import { AI_CATALOGUE_NOTE } from "@/lib/ai-disclosure";
 import {
   catalogueUrl,
   categoryUrl,
@@ -148,6 +149,7 @@ export default async function WallpaperCategoryPage({
           <h2 id="wp-cat-designs" className="sr-only">
             {category.name} designs
           </h2>
+          <p className="mb-5 text-xs font-semibold leading-5 text-slate-600">{AI_CATALOGUE_NOTE}</p>
           {(tags.length > 1 || tag) && (
             <div className="mb-6">
               <TagChips tags={tags} basePath={path} activeTag={tag} q={q} />
