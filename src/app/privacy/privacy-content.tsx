@@ -6,6 +6,8 @@ import {
   LegalSection,
 } from "@/components/legal-page-shell";
 
+const link = "font-semibold text-brand-navy underline underline-offset-4";
+
 export function PrivacyContent() {
   return (
     <LegalPageShell
@@ -31,9 +33,29 @@ function PrivacyBody() {
             "Phone / WhatsApp number — for service contact",
             "WhatsApp messages and any PDFs or photos you send us",
             "Payment references — UPI ID, transaction ID (for receipts)",
-            "Standard website analytics — IP address, browser, basic usage data",
           ]}
         />
+        <p>
+          We do not currently use third-party analytics or advertising tracking
+          tools such as Google Analytics, Meta Pixel, or Microsoft Clarity. We
+          therefore do not collect analytics or advertising usage data through
+          these tools.
+        </p>
+        <p>
+          Some pages may display an embedded Google Maps map. When you view a
+          page containing this map, your browser may connect to Google
+          services. Google may process technical information such as your IP
+          address in accordance with its own privacy terms (
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={link}
+          >
+            Google Privacy Policy
+          </a>
+          ).
+        </p>
       </LegalSection>
 
       <LegalSection heading="2. How we use it">
@@ -105,12 +127,20 @@ function PrivacyBody() {
         </p>
       </LegalSection>
 
-      <LegalSection heading="7. Cookies and analytics">
+      <LegalSection heading="7. Analytics and tracking">
         <p>
-          We use standard analytics (page visits, device type) to improve the
-          site. This data is not personally identifying. You can disable
-          cookies in your browser settings, but some features may not work
-          correctly afterwards.
+          We currently do not use Google Analytics, Meta Pixel, Microsoft
+          Clarity, or similar third-party analytics and advertising tracking
+          tools on this website.
+        </p>
+        <p>
+          This website does not set cookies for public visitors. Signing in to
+          the staff admin area uses essential login cookies only.
+        </p>
+        <p>
+          If we introduce such tools in the future, we will update this Privacy
+          Policy and implement appropriate consent mechanisms where required by
+          applicable law before enabling them.
         </p>
       </LegalSection>
 
