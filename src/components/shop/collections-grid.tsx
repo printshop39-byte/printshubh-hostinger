@@ -3,28 +3,19 @@
 /**
  * CollectionsGrid — the homepage's index of the seven premium collections.
  *
- * An editorial index, not a card grid: a numbered list set in type, one hairline
- * between rows, each row one link to its collection page. On a phone it is a
- * single column of tall rows (every one a comfortable tap target); from the
- * `lg` breakpoint the heading stays in view on the left while the list runs
- * down the right.
+ * Seven equal cards: a 4:3 preview, number, name, one line and a short quote
+ * note. On a phone they are a swipeable row (`.ps-carousel`, globals.css);
+ * from `md` a grid.
  *
- * WHY THERE ARE NO PICTURES
- *   No photograph of the studio's own work exists yet (see collections.ts and
- *   shop-profile.ts: no stock photos, no fabricated samples), and an icon in a
- *   box says nothing about a wallpaper or a canvas. So the page is typography
- *   and space. The names and one-line descriptions are read from
- *   collections.ts unchanged, so a collection's name or route cannot drift
- *   between surfaces.
- *
- *   When real photos are added to a collection (Collection.photos), the row
- *   shows the first one as a small thumbnail; nothing here needs to change.
+ * WHAT THE PICTURES ARE
+ *   Design previews, never photographs of finished work, and each one carries
+ *   a "Design preview" label. Wallpaper Printing uses a published catalogue
+ *   design passed in by the page (`wallpaperVisual`). A collection with no
+ *   image of any kind (no stock photos, no fabricated samples) gets the same
+ *   4:3 frame with the typographic CollectionVisual.
  *
  * NOTHING WAITS FOR AN ANIMATION
- *   There is no Reveal / Stagger here. The list is ordinary server-rendered
- *   markup with no opacity-zero first state, so it is readable even if the
- *   scripts never arrive. The only motion is a hover/focus transition on the
- *   row and its arrow, switched off under prefers-reduced-motion.
+ *   Plain server-rendered markup; the only motion is a hover transition.
  *
  * `id="collections"` is load-bearing: the header, the bottom nav, the hero and
  * every collection page's breadcrumb link to `/#collections`.
@@ -33,9 +24,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
-import { ArrowRight } from "lucide-react";
+import { CollectionVisual } from "@/components/shop/collection-visual";
 import { useFunnelViewEvent } from "@/lib/analytics";
 import { COLLECTIONS, hasCollectionPhotos } from "@/lib/collections";
+
+const PRICE_NOTE = "Custom sizes · Transparent quote before printing";
 
 const t: { eyebrow: string; heading: string; sub: string } = {
   eyebrow: "Collections",
@@ -43,7 +36,7 @@ const t: { eyebrow: string; heading: string; sub: string } = {
   sub: "Seven collections, each available in your size.",
 };
 
-export function CollectionsGrid() {
+export function CollectionsGrid({ wallpaperVisual }: { wallpaperVisual?: React.ReactNode }) {
   const tx = t;
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -54,71 +47,73 @@ export function CollectionsGrid() {
       id="collections"
       ref={sectionRef}
       aria-labelledby="collections-grid-heading"
-      className="scroll-mt-20 bg-brand-cream px-5 py-14 sm:px-8 lg:py-24"
+      className="scroll-mt-20 bg-brand-cream px-5 py-10 sm:px-8 sm:py-14 lg:py-20"
     >
-      <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[.7fr_1.3fr] lg:gap-14">
-        <div className="lg:sticky lg:top-28 lg:self-start">
-          <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-navy">
-            <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
-            {tx.eyebrow}
-          </p>
-          <h2
-            id="collections-grid-heading"
-            className="mt-4 max-w-md text-balance text-[2.2rem] font-black leading-[1.1] tracking-tight text-brand-navy sm:text-5xl"
-          >
-            {tx.heading}
-          </h2>
-          <p className="mt-4 max-w-md text-balance text-lg leading-8 text-slate-600">{tx.sub}</p>
-        </div>
+      <div className="mx-auto max-w-7xl">
+        <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-navy">
+          <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
+          {tx.eyebrow}
+        </p>
+        <h2
+          id="collections-grid-heading"
+          className="mt-3 text-balance text-[2.2rem] font-black leading-[1.1] tracking-tight text-brand-navy sm:text-5xl"
+        >
+          {tx.heading}
+        </h2>
+        <p className="mt-3 max-w-md text-balance text-lg leading-8 text-slate-600">{tx.sub}</p>
 
-        <ol className="border-b border-brand-gold/40">
+        <ol className="ps-carousel mt-6 md:grid md:grid-cols-3 md:gap-5 lg:grid-cols-4">
           {COLLECTIONS.map((collection, i) => {
             const photo = hasCollectionPhotos(collection) ? collection.photos[0] : null;
+            const wallpaper = collection.key === "premium-wallpaper-printing" ? wallpaperVisual : null;
+            const isPreview = Boolean(wallpaper) || Boolean(photo && collection.photosAreDesignPreviews);
             return (
-              <li key={collection.key} className="border-t border-brand-gold/40">
+              <li key={collection.key}>
                 <Link
                   href={`/collections/${collection.slug}/`}
-                  className="group -mx-3 grid min-h-[88px] grid-cols-[auto_1fr_auto] items-center gap-4 rounded-lg px-3 py-5 transition-colors hover:bg-white/70 focus-visible:bg-white/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-reduce:transition-none sm:gap-6 sm:py-6 lg:py-8"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-brand-gold hover:shadow-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-navy motion-reduce:transition-none"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="w-9 text-xl font-black tabular-nums text-brand-gold sm:w-14 sm:text-3xl lg:text-4xl"
-                  >
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-
-                  <span className="min-w-0">
-                    <span className="block text-xl font-black leading-tight tracking-tight text-brand-navy sm:text-2xl lg:text-3xl">
-                      {collection.title.en}
-                    </span>
-                    <span className="mt-1.5 block text-[14px] leading-6 text-slate-600 sm:text-base">
-                      {collection.tagline.en}
-                    </span>
-                  </span>
-
-                  <span className="flex items-center gap-4">
-                    {photo ? (
-                      <Image
-                        src={photo.src}
-                        width={photo.width}
-                        height={photo.height}
-                        alt={photo.alt.en}
-                        sizes="112px"
-                        className="hidden h-20 w-28 rounded-lg object-cover sm:block"
-                      />
+                  <div className="relative aspect-[4/3] overflow-hidden bg-brand-gold-light">
+                    {wallpaper ??
+                      (photo ? (
+                        <Image
+                          src={photo.src}
+                          alt={photo.alt.en}
+                          fill
+                          sizes="(min-width:1024px) 24vw, (min-width:768px) 31vw, 72vw"
+                          className="object-cover"
+                        />
+                      ) : (
+                        <CollectionVisual
+                          collectionKey={collection.key}
+                          shortTitle={collection.shortTitle.en}
+                          className="!rounded-none !border-0"
+                        />
+                      ))}
+                    {isPreview ? (
+                      <span className="absolute bottom-2 left-2 rounded bg-slate-950/70 px-1.5 py-0.5 text-[11px] font-semibold text-white">
+                        Design preview
+                      </span>
                     ) : null}
-                    <span
-                      aria-hidden="true"
-                      className="grid size-11 shrink-0 place-items-center rounded-full border border-brand-navy/25 text-brand-navy transition group-hover:border-brand-navy group-hover:bg-brand-navy group-hover:text-white motion-reduce:transition-none"
-                    >
-                      <ArrowRight className="size-4 transition group-hover:translate-x-0.5 motion-reduce:transform-none" />
-                    </span>
-                  </span>
+                  </div>
+                  <div className="flex flex-1 flex-col p-4">
+                    <p aria-hidden="true" className="text-sm font-black tabular-nums text-gold-ink">
+                      {String(i + 1).padStart(2, "0")}
+                    </p>
+                    <h3 className="mt-1 text-lg font-black leading-snug tracking-tight text-brand-navy">
+                      {collection.title.en}
+                    </h3>
+                    <p className="mt-1 text-[14px] leading-6 text-slate-600">{collection.tagline.en}</p>
+                    <p className="mt-auto pt-3 text-[12px] font-semibold leading-4 text-slate-500">{PRICE_NOTE}</p>
+                  </div>
                 </Link>
               </li>
             );
           })}
         </ol>
+        <p className="mt-4 text-[11px] leading-4 text-slate-500">
+          Images marked “Design preview” are AI-assisted digital artworks, not photographs of finished work.
+        </p>
       </div>
     </section>
   );

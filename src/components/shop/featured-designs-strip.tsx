@@ -4,8 +4,8 @@
  *
  * The WHOLE artwork is shown on a warm mat (same frame as the catalogue cards:
  * 16:10, object-contain), never cropped. It has its own small card, rather than
- * reusing DesignCard, only so that `sizes` matches this strip's two-column phone
- * layout; otherwise a phone would download the 1600 px preview for a 160 px card.
+ * reusing DesignCard, only so that `sizes` matches this strip's own layout (a
+ * swipeable row on a phone, a grid from `md`).
  *
  * Renders nothing when fewer than two of the requested designs are public, so
  * the homepage never shows an empty shell.
@@ -17,7 +17,7 @@ import { catalogueUrl, designUrl, getCategories } from "@/lib/wallpapers/catalog
 import { STYLE_NOTE, showcaseAlt } from "@/lib/wallpapers/showcase";
 import type { PublicDesign } from "@/lib/wallpapers/types";
 
-const SIZES = "(min-width:1280px) 22vw, (min-width:1024px) 24vw, 46vw";
+const SIZES = "(min-width:1280px) 22vw, (min-width:1024px) 24vw, (min-width:768px) 46vw, 72vw";
 
 export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[] }) {
   if (designs.length < 2) return null;
@@ -53,7 +53,7 @@ export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[
           </Link>
         </div>
 
-        <ul className="mt-6 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
+        <ul className="ps-carousel mt-6 md:grid md:grid-cols-2 md:gap-5 lg:grid-cols-4">
           {designs.map((design) => {
             const note = STYLE_NOTE[design.id];
             return (

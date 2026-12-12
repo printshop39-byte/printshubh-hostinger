@@ -5,7 +5,8 @@ import { WhatsAppSupportButton } from "@/components/whatsapp-support-button";
 import { ShopHero } from "@/components/shop/shop-hero";
 import { HeroCollage } from "@/components/shop/hero-collage";
 import { FeaturedDesignsStrip } from "@/components/shop/featured-designs-strip";
-import { FEATURED_STRIP_IDS, HERO_COLLAGE_IDS, getShowcase } from "@/lib/wallpapers/showcase";
+import { DesignImg } from "@/components/wallpapers/design-image";
+import { FEATURED_STRIP_IDS, HERO_COLLAGE_IDS, getShowcase, showcaseAlt } from "@/lib/wallpapers/showcase";
 import { ShopGallery } from "@/components/shop/shop-gallery";
 import { CollectionsGrid } from "@/components/shop/collections-grid";
 import { CadPrintsSection } from "@/components/shop/cad-prints-section";
@@ -88,23 +89,35 @@ export const metadata: Metadata = {
 export default async function Home() {
   /* Real, PUBLISHED wallpaper design previews only (see lib/wallpapers/showcase.ts):
    * a draft, an unpublished or a missing design simply drops out. */
-  const [heroDesigns, stripDesigns] = await Promise.all([
+  const [heroDesigns, stripDesigns, [wallpaperDesign]] = await Promise.all([
     getShowcase(HERO_COLLAGE_IDS),
     getShowcase(FEATURED_STRIP_IDS),
+    getShowcase(["WP-003"]),
   ]);
 
   return (
     <>
       <SiteHeader />
       {/* Scrolling updates / announcement bar — below header, above hero */}
-      <main className="min-h-screen overflow-x-hidden bg-brand-cream text-slate-900">
+      <main className="min-h-screen overflow-x-clip bg-brand-cream text-slate-900">
         <ShopHero collage={heroDesigns.length >= 2 ? <HeroCollage designs={heroDesigns} /> : undefined} />
 
         {/* Four featured wallpaper designs, each linking to its own page. */}
         <FeaturedDesignsStrip designs={stripDesigns} />
 
         {/* The seven premium print collections. */}
-        <CollectionsGrid />
+        <CollectionsGrid
+          wallpaperVisual={
+            wallpaperDesign ? (
+              <DesignImg
+                image={wallpaperDesign.image}
+                alt={showcaseAlt(wallpaperDesign)}
+                sizes="(min-width:1024px) 24vw, (min-width:768px) 31vw, 72vw"
+                className="h-full w-full object-cover"
+              />
+            ) : undefined
+          }
+        />
 
         {/* CAD / architectural plan printing: the second pillar of the studio.
             The call to action is WhatsApp; there is no /cad-prints page yet. */}
@@ -113,7 +126,7 @@ export default async function Home() {
         {/* The 11-colour, large-format printing capability (no printer model is named here). */}
         <StudioCapabilities />
 
-        {/* Five steps, from choosing to collecting at the studio. */}
+        {/* Three steps, from choosing a file to collecting at the studio. */}
         <HowItWorks />
 
         {/* Closing call to action: WhatsApp (files go there) and a phone call.
@@ -131,7 +144,7 @@ export default async function Home() {
       </main>
       {/* Hidden while a section with its own WhatsApp call to action or
           controls it would cover is on screen. */}
-      <WhatsAppSupportButton hideNear={["#collections", "#cad", "#enquiry", "#visit", "footer"]} />
+      <WhatsAppSupportButton hideNear={["#collections", "#cad-prints", "#enquiry", "#visit", "footer"]} />
       <SiteFooter />
     </>
   );

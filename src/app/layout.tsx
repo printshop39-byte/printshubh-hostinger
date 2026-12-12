@@ -267,7 +267,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="flex min-h-full flex-col antialiased pb-16 md:pb-0">
+      <body className="flex min-h-full flex-col antialiased pb-[calc(72px+env(safe-area-inset-bottom))] md:pb-0">
         <HydrationFlag />
         <MetaPixel />
         {/* GA4 + Clarity are the funnel channel's first real subscribers.

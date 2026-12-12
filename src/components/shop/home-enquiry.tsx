@@ -4,9 +4,8 @@
  * HomeEnquiry — the homepage's closing call to action.
  *
  * Not a form. The site has no upload feature and this section does not add
- * one: files travel over WhatsApp, which is how every order starts. The
- * section tells the visitor what to send, then offers two ways to reach the
- * studio: a WhatsApp message (primary) and a phone call.
+ * one: files travel over WhatsApp, which is how every order starts. It offers
+ * two ways to reach the studio: a WhatsApp message (primary) and a phone call.
  *
  * THE TELEPHONE NUMBER
  *   The number is the studio's WhatsApp number, WHATSAPP_NUMBER in
@@ -34,21 +33,15 @@ const copy: {
   eyebrow: string;
   heading: string;
   body: string;
-  listLabel: string;
-  items: string[];
   whatsapp: string;
   call: string;
-  filesNote: string;
   message: string;
 } = {
   eyebrow: "Enquiry",
   heading: "Send your file. We confirm the rest.",
-  body: "Send the file, size and number of copies on WhatsApp. The material and the price are confirmed before work starts.",
-  listLabel: "What to send",
-  items: ["Your file or design", "The size you need", "Number of copies"],
+  body: "Send your file, size and copies on WhatsApp; the price is confirmed before work starts.",
   whatsapp: "Message us on WhatsApp",
   call: "Call",
-  filesNote: "Files are sent on WhatsApp.",
   message:
     "Hello PrintShubh, I would like to send a file for printing. What I need / size / copies: ",
 };
@@ -68,9 +61,9 @@ export function HomeEnquiry() {
     <section
       id="enquiry"
       aria-labelledby="enquiry-heading"
-      className="scroll-mt-20 border-t border-brand-gold/60 bg-brand-navy px-5 py-10 text-white sm:px-8 sm:py-14 lg:py-24"
+      className="scroll-mt-20 border-t border-brand-gold/60 bg-brand-navy px-5 py-10 text-white sm:px-8 sm:py-14 lg:py-16"
     >
-      <div className="mx-auto grid max-w-7xl gap-8 sm:gap-10 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-20">
+      <div className="mx-auto max-w-7xl">
         <div>
           <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-gold-light">
             <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
@@ -119,32 +112,6 @@ export function HomeEnquiry() {
           ) : null}
         </div>
 
-        <div className="border border-white/15 px-5 py-6 sm:px-8 sm:py-8">
-          <p className="text-[12px] font-black uppercase tracking-[0.2em] text-slate-400">
-            {tx.listLabel}
-          </p>
-          <ul className="mt-4">
-            {tx.items.map((item, i) => (
-              <li
-                key={item}
-                className="flex items-baseline gap-4 border-t border-white/15 py-4 first:border-t-0 sm:py-5"
-              >
-                <span
-                  aria-hidden="true"
-                  className="text-sm font-black tabular-nums text-brand-gold"
-                >
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <span className="text-xl font-black leading-tight tracking-tight sm:text-2xl">
-                  {item}
-                </span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-4 border-t border-white/15 pt-4 text-sm font-semibold text-slate-400">
-            {tx.filesNote}
-          </p>
-        </div>
       </div>
     </section>
   );

@@ -12,8 +12,6 @@
  *   - AutoCAD architectural and structural plans, printed large: stated by the
  *     owner. The printing-xerox page already describes reproducing "maps,
  *     plans, construction drawings" at large format.
- *   - The price is confirmed before work starts: the same statement the hero
- *     and the pricing page already make.
  *   Nothing else. No sizes, no paper, no file formats (DWG / PDF), no
  *   turnaround, no prices, no resolution: none of those has been confirmed.
  *   The enquiry asks the customer for the drawing type, size and copies and
@@ -25,7 +23,7 @@
  *   sheet" would be a fake sample.
  *
  * `/cad-prints` does not exist yet and is not linked: the call to action is a
- * WhatsApp enquiry. The `#cad` anchor is for linking to this section later.
+ * WhatsApp enquiry. The hero's second button links to `#cad-prints`.
  *
  * Nothing waits for an animation: no Reveal, no opacity-zero first state.
  */
@@ -40,16 +38,14 @@ const copy: {
   heading: string;
   body: string;
   cta: string;
-  note: string;
   listLabel: string;
   items: string[];
   enquiry: string;
 } = {
   eyebrow: "CAD Prints",
   heading: "Architectural & structural plans, printed large.",
-  body: "AutoCAD drawings for architects, engineers and builders. Send your file on WhatsApp with the size and number of copies, and we confirm what works.",
+  body: "AutoCAD drawings for architects, engineers and builders. Tell us the drawing type, size and number of copies, and we confirm what works.",
   cta: "Enquire about CAD prints",
-  note: "The price is confirmed before work starts.",
   listLabel: "What we print",
   items: ["Architectural plans", "Structural plans", "Engineering drawings", "CAD plotting"],
   enquiry:
@@ -74,9 +70,10 @@ export function CadPrintsSection() {
 
   return (
     <section
-      id="cad"
+      id="cad-prints"
+      data-surface="dark"
       aria-labelledby="cad-heading"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-technical-navy-dark text-white"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#0f172a] text-white"
     >
       <div aria-hidden="true" className={`absolute inset-0 -z-10 ${GRID}`} />
 
@@ -119,7 +116,6 @@ export function CadPrintsSection() {
             <MessageCircle className="size-5 text-[#128c4a]" aria-hidden="true" />
             {tx.cta}
           </a>
-          <p className="mt-3 text-sm font-semibold text-slate-400">{tx.note}</p>
         </div>
 
         <div className="relative">
@@ -128,7 +124,7 @@ export function CadPrintsSection() {
           <span aria-hidden="true" className={`${MARK} -bottom-2 -left-2 border-b border-l`} />
           <span aria-hidden="true" className={`${MARK} -bottom-2 -right-2 border-b border-r`} />
 
-          <div className="border border-white/15 bg-technical-navy-dark/60 px-5 py-6 sm:px-8 sm:py-8">
+          <div className="border border-white/15 bg-[#0f172a]/60 px-5 py-6 sm:px-8 sm:py-8">
             <p className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-slate-400">
               {tx.listLabel}
             </p>
