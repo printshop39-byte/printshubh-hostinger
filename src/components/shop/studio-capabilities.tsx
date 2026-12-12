@@ -10,8 +10,6 @@
  * WHAT IS STATED, AND WHERE IT COMES FROM
  *   - An 11-colour printing system and large-format printing: facts supplied
  *     by the owner and already stated on the About page.
- *   - Size, material and price confirmed before printing: the process the
- *     owner described (and the price statement the hero already makes).
  *   Nothing else. The printer's make and model are deliberately NOT named on
  *   the homepage (owner decision), and there is no list of materials here (the
  *   collections section already carries it), no resolution, speed, colour
@@ -19,15 +17,16 @@
  *   highest quality". CAD is not connected to this equipment either: whether
  *   plans go through it has not been confirmed.
  *
- * NO PICTURES, NO RENDERS
- *   There is no photo of the machine (PRINTING_TECH_PHOTOS in shop-profile.ts
- *   is empty), and a stock or generated image would not be this machine. The
- *   page is type and a hairline panel. When real photos exist, add them to
- *   that list and a photo strip can go below the panel.
+ * REAL PHOTOS ONLY, NO RENDERS
+ *   A stock or generated image would not be this machine, so the photo frames
+ *   render only when PRINTING_TECH_PHOTOS (shop-profile.ts) lists real files.
+ *   While it is empty the section is type and a hairline panel.
  *
  * Nothing waits for an animation: no Reveal, no opacity-zero first state.
  */
 
+import Image from "next/image";
+import { PRINTING_TECH_PHOTOS, hasPrintingTechPhotos } from "@/lib/shop-profile";
 
 const copy: {
   eyebrow: string;
@@ -39,7 +38,7 @@ const copy: {
 } = {
   eyebrow: "The studio",
   heading: "The machine behind the prints.",
-  body: "Our interior prints are made on an 11-colour, large-format printing system. Size, material and price are confirmed with you before printing begins.",
+  body: "Our interior prints are made on an 11-colour, large-format printing system.",
   big: "11",
   bigLabel: "colour printing system",
   rows: [{ label: "Capability", value: "Large-format printing" }],
@@ -102,6 +101,27 @@ export function StudioCapabilities() {
           </dl>
         </div>
       </div>
+
+      {hasPrintingTechPhotos() && (
+        <ul className="mx-auto mt-8 grid max-w-7xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {PRINTING_TECH_PHOTOS.map((photo) => (
+            <li key={photo.src}>
+              <figure>
+                <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-brand-gold/40">
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt.en}
+                    fill
+                    sizes="(min-width:1024px) 33vw, (min-width:640px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-sm font-semibold text-slate-600">{photo.caption.en}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

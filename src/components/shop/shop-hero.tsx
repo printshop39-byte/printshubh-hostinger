@@ -6,8 +6,8 @@
  * Premium Print & Visual Studio, in type. No photograph is used because none
  * of the studio's own work has been photographed yet (see collections.ts and
  * shop-profile.ts: no stock images, no fabricated samples). The composition
- * is typographic: a large H1, one line of promise, two actions, and three
- * plain facts.
+ * is typographic: a large H1, one line of promise, two actions (one for
+ * interiors, one for CAD plans), and three plain facts.
  *
  * COLLAGE SLOT. The homepage may pass a `collage` (a server-rendered set of
  * real, published wallpaper DESIGN PREVIEWS, see hero-collage.tsx). These are
@@ -30,11 +30,9 @@
  */
 
 import { HashLink } from "@/components/hash-link";
-import { ArrowRight, MessageCircle } from "lucide-react";
-import { trackWhatsAppLead } from "@/components/meta-pixel";
+import { ArrowRight, Ruler } from "lucide-react";
 import { trackFunnelEvent } from "@/lib/analytics";
 import { COLLECTIONS } from "@/lib/collections";
-import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { ESTABLISHED } from "@/lib/shop-profile";
 
 type Fact = { kicker: string; value: string; note: string };
@@ -47,7 +45,6 @@ const copy: {
   support: string;
   primary: string;
   secondary: string;
-  enquiry: string;
   facts: Fact[];
 } = {
   eyebrow: "PRINTSHUBH · Kolhapur",
@@ -55,11 +52,9 @@ const copy: {
   headlineAccent: "& Visual Studio.",
   tagline: "Your walls. Your plans. Printed large.",
   support:
-    "Wallpaper, canvas, wall art, vinyl and more for interiors — and AutoCAD architectural and structural plans, printed large. Send your file on WhatsApp; the price is confirmed before work starts.",
-  primary: "Explore Collections",
-  secondary: "Custom print enquiry",
-  enquiry:
-    "Hello PrintShubh, I would like to enquire about a custom print. What I need / size: ",
+    "Wallpaper, canvas, wall art, vinyl and more for interiors — and AutoCAD architectural and structural plans, printed large.",
+  primary: "Explore Wallpapers & Art",
+  secondary: "Print AutoCAD Plans",
   facts: [
     { kicker: "Since", value: ESTABLISHED.slice(0, 4), note: "Shahupuri, Kolhapur" },
     { kicker: "Collections", value: String(COLLECTIONS.length).padStart(2, "0"), note: "each in your size" },
@@ -76,14 +71,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
   const tx = copy;
   const hasCollage = Boolean(collage);
 
-  const enquiryHref = buildWhatsAppUrl({
-    message: tx.enquiry,
-    campaign: "hero-s1",
-    content: "custom-print",
-  });
-
-  const track = (key: "collections" | "enquiry", whatsapp = false) => {
-    if (whatsapp) trackWhatsAppLead();
+  const track = (key: "collections" | "cad") => {
     trackFunnelEvent("hero_intent_click", {
       lang: "en",
       surface: "hero-s1",
@@ -99,7 +87,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
           </p>
 
           <h1
-            className="ps-enter mt-5 max-w-3xl text-[2.6rem] font-black leading-[1.05] tracking-[-0.035em] sm:text-6xl lg:text-[4.4rem]"
+            className="ps-enter mt-5 max-w-3xl text-[clamp(2.25rem,10.5vw,4.4rem)] font-black leading-[1.05] tracking-[-0.035em]"
             style={{ "--ps-delay": "60ms" } as React.CSSProperties}
           >
             {tx.headlineStart}
@@ -128,16 +116,10 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
               {tx.primary}
               <ArrowRight className="size-4" aria-hidden="true" />
             </HashLink>
-            <a
-              href={enquiryHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => track("enquiry", true)}
-              className={SECONDARY}
-            >
-              <MessageCircle className="size-5 text-[#5fc48c]" aria-hidden="true" />
+            <HashLink href="/#cad-prints" onClick={() => track("cad")} className={SECONDARY}>
+              <Ruler className="size-5 text-brand-gold-light" aria-hidden="true" />
               {tx.secondary}
-            </a>
+            </HashLink>
           </div>
         </div>
   );

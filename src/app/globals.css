@@ -936,6 +936,40 @@ body:has(#visit) footer[data-site-footer] {
   scroll-snap-align: start;
 }
 
+/* Homepage card rows: swipeable on phones, ordinary grid from md (the grid
+   classes are on the element). The negative margin lets cards run to the
+   screen edge; 78% leaves the next card peeking in. */
+@media (max-width: 767.98px) {
+  .ps-carousel {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    margin-inline: -1.25rem;
+    padding: 4px 1.25rem;
+    scroll-padding-inline: 1.25rem;
+  }
+
+  .ps-carousel::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ps-carousel > * {
+    flex: 0 0 78%;
+    scroll-snap-align: start;
+  }
+}
+
+/* The body keeps 72px free for the phone bottom bar; paint the few pixels the
+   bar does not cover in the footer colour, so no pale strip shows under it. */
+@media (max-width: 767.98px) {
+  footer[data-site-footer] {
+    box-shadow: 0 1.5rem 0 var(--color-forest);
+  }
+}
+
 /* ── Soft brand wash behind the hero ──
    Two low-opacity radial tints. Kept in CSS (not an image) so it costs no
    bytes and scales to any viewport without a second asset. */

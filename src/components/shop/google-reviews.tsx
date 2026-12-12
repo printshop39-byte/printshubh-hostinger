@@ -111,8 +111,8 @@ export function GoogleReviews() {
         </div>
 
         {showReviews && (
-          <ul className="mt-11 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {GOOGLE_REVIEWS.map((review, i) => (
+          <ul className="ps-carousel mt-11 md:grid md:grid-cols-3 md:gap-4">
+            {GOOGLE_REVIEWS.slice(0, 3).map((review, i) => (
               <li key={`${review.author}-${i}`}>
                 <figure className="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                   <Quote className="size-7 text-brand-gold-light" aria-hidden="true" />
