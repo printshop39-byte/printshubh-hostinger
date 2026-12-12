@@ -1045,3 +1045,42 @@ body:has(#visit) footer[data-site-footer] {
     display: none;
   }
 }
+
+/* /contact route map (components/location). Label sizes are in map units, so
+   they are larger on narrow screens, where the drawing is scaled down more. */
+.ps-map-label {
+  font-size: 34px;
+}
+.ps-map-street {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+@media (min-width: 1024px) {
+  .ps-map-label {
+    font-size: 25px;
+  }
+  .ps-map-street {
+    font-size: 21px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ps-map-pin {
+    animation: ps-map-drop 0.6s ease-out both;
+  }
+  .ps-map-card {
+    animation: ps-map-rise 0.7s ease-out both;
+  }
+}
+@keyframes ps-map-drop {
+  from {
+    transform: translateY(-18px);
+    opacity: 0;
+  }
+}
+/* movement only: the card text is readable from the first paint */
+@keyframes ps-map-rise {
+  from {
+    transform: translateY(14px);
+  }
+}

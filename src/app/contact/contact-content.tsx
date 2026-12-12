@@ -1,13 +1,12 @@
 "use client";
 
-import { ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone, ShieldCheck } from "lucide-react";
+import { Mail, MessageCircle, Phone, ShieldCheck } from "lucide-react";
 import {
   LegalPageShell,
   LegalSection,
 } from "@/components/legal-page-shell";
 import { ContactQuickEnquiry } from "@/components/contact-quick-enquiry";
 import { SITE_CONTACT } from "@/components/site-footer";
-import { GOOGLE_PROFILE_URL, SHOP_ADDRESS } from "@/lib/shop-profile";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 
 const tx: {
@@ -19,10 +18,6 @@ const tx: {
   cardWaCta: string;
   cardEmailTitle: string;
   cardEmailSub: string;
-  cardStudioTitle: string;
-  cardStudioSub: string;
-  directions: string;
-  openMaps: string;
   trustLine: string;
   hoursTitle: string;
   hours: string;
@@ -41,10 +36,6 @@ const tx: {
   cardWaCta: "Open WhatsApp",
   cardEmailTitle: "Email",
   cardEmailSub: "For longer queries",
-  cardStudioTitle: "Studio",
-  cardStudioSub: "Visit us in Kolhapur",
-  directions: "Get directions",
-  openMaps: "Open in Google Maps",
   trustLine:
     "Premium printing for Maharashtra. PRINTSHUBH has served customers in Kolhapur since 1996.",
   hoursTitle: "Working hours",
@@ -58,7 +49,7 @@ const tx: {
     "Typical WhatsApp reply within 30 minutes. If we take longer, please bear with us — every query is answered.",
 };
 
-export function ContactContent() {
+export function ContactContent({ location }: { location?: React.ReactNode }) {
   const t = tx;
   const waHref = buildWhatsAppUrl({ message: t.waMsg, campaign: "contact" });
 
@@ -69,6 +60,7 @@ export function ContactContent() {
       intro={t.intro}
       updatedAt="November 2026"
       showServiceDisclaimer={false}
+      wide={location}
       content={<ContactBody t={t} waHref={waHref} />}
     />
   );
@@ -92,7 +84,7 @@ function ContactBody({
       {/* Quick Enquiry Form — top of the page (owner decision 2026-11-27). */}
       <ContactQuickEnquiry />
 
-      {/* 4 contact cards */}
+      {/* Contact cards (the studio address is in the map block above) */}
       <div className="mb-8 grid gap-3 sm:grid-cols-2">
         <ContactCard
           icon={<Phone className="size-5" />}
@@ -120,43 +112,7 @@ function ContactBody({
           href={`mailto:${SITE_CONTACT.email}`}
           accent="slate"
         />
-        {SHOP_ADDRESS && (
-          <ContactCard
-            icon={<MapPin className="size-5" />}
-            title={t.cardStudioTitle}
-            subtitle={t.cardStudioSub}
-            primary={SHOP_ADDRESS.lines.en.join(", ")}
-            accent="slate"
-          />
-        )}
       </div>
-
-      {/* Map links only (no embedded map): light page, opens the Maps app on phones. */}
-      {SHOP_ADDRESS && (
-        <div className="-mt-4 mb-8 flex flex-wrap gap-2.5">
-          <a
-            href={SHOP_ADDRESS.directionsUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="btn btn-forest"
-          >
-            <Navigation className="size-4" aria-hidden="true" />
-            {t.directions}
-          </a>
-          {GOOGLE_PROFILE_URL && (
-            <a
-              href={GOOGLE_PROFILE_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-secondary"
-            >
-              <ExternalLink className="size-4" aria-hidden="true" />
-              {t.openMaps}
-            </a>
-          )}
-        </div>
-      )}
-
 
       <LegalSection heading={t.whenToCallTitle}>
         <p>{t.whenToCallBody}</p>

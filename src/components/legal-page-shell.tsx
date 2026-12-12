@@ -31,6 +31,7 @@ interface LegalPageShellProps {
   updatedAt?: string;
   /** Show the "not a government body" banner. Defaults to true. */
   showServiceDisclaimer?: boolean;
+  wide?: ReactNode;
 }
 
 const homeLabel = "Home";
@@ -43,6 +44,7 @@ export function LegalPageShell({
   content,
   updatedAt,
   showServiceDisclaimer = true,
+  wide,
 }: LegalPageShellProps) {
   return (
     <>
@@ -81,6 +83,9 @@ export function LegalPageShell({
             )}
           </div>
         </section>
+
+        {/* Optional block wider than the reading column (the contact map). */}
+        {wide}
 
         {/* Body */}
         <section className="px-5 pt-10 sm:px-8">
