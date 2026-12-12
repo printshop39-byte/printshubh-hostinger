@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { StudioLocation } from "@/components/location/studio-location";
 import { ContactContent } from "./contact-content";
 
 export const metadata: Metadata = {
@@ -9,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
-  return <ContactContent />;
+  return <ContactContent location={<StudioLocation />} />;
 }
