@@ -5,7 +5,8 @@
  *  SOURCE OF TRUTH: the Google Business Profile
  * ─────────────────────────────────────────────────────────────────────────
  *  Every value below was transcribed from the owner's own Google Business
- *  Profile for PRINTSHUBH JUMBO ZEROX (Kolhapur) on 2026-08-23. Local search
+ *  Profile (Kolhapur) on 2026-08-23; the listing was renamed to "Premium
+ *  Print & Visual Studio" (checked 2026-12-12). Local search
  *  ranks on name/address/phone matching across the web, so when the profile
  *  changes, change it HERE and nowhere else — the address block, the footer,
  *  the mobile Directions tab and the PrintShop JSON-LD all read from here.
@@ -27,24 +28,18 @@ import type { Lang } from "@/components/language-context";
  *     positioning (owner decision) — this is website copy only.
  *
  *   GBP_NAME — the business name EXACTLY as registered on the Google
- *     Business Profile, spelling included. This is the string that goes into
- *     structured data, because NAP consistency is matched literally: schema
- *     that says "XEROX" while the profile says "ZEROX" is a mismatched
- *     citation. DELIBERATELY NOT changed with the rebrand above — the
- *     Google Business Profile itself still reads "PRINTSHUBH JUMBO ZEROX".
- *     Changing this constant without first renaming the actual GBP listing
- *     would break NAP consistency (the #1 local-SEO ranking signal) between
- *     this site's structured data and the real citation. If the business is
- *     being renamed everywhere (GBP, signage, business card), update GBP_NAME
- *     to match AFTER that rename, not before.
+ *     Business Profile. This is the string that goes into structured data
+ *     and the map links, because NAP consistency is matched literally. The
+ *     listing now reads "Premium Print & Visual Studio" (checked
+ *     2026-12-12; owner decision). Change it here only after the listing
+ *     itself changes.
  *
- * NOTE FOR THE OWNER: the profile reads "ZEROX", the printed business card
- * reads "PRINTSHUB" (no H), and the domain is printshubh.shop. Three
- * spellings of one business weakens every citation. Pick one and make the
- * profile, the card and this file agree — then update GBP_NAME here. */
+ * NOTE FOR THE OWNER: the shop signboard still reads "जम्बो झेरॉक्स" and the
+ * printed business card reads "PRINTSHUB" (no H). Matching them to the
+ * listing strengthens every citation. */
 export const BRAND_NAME = "PRINTSHUBH";
 export const BRAND_LINE = "Premium Print & Visual Studio";
-export const GBP_NAME = "PRINTSHUBH JUMBO ZEROX";
+export const GBP_NAME = "Premium Print & Visual Studio";
 
 /** Google Business Profile "Opening date". Used for schema `foundingDate`
  *  and as the source for the experience claim below. */
@@ -129,13 +124,13 @@ export const SHOP_ADDRESS: ShopAddress | null = {
   mapsEmbedUrl:
     "https://maps.google.com/maps?q=" +
     encodeURIComponent(
-      "PRINTSHUBH JUMBO ZEROX, B-6, Mahalaxmi Chamber, Near C.B. Stand, Shahupuri, Kolhapur, Maharashtra 416001",
+      `${GBP_NAME}, B-6, Mahalaxmi Chamber, Near C.B. Stand, Shahupuri, Kolhapur, Maharashtra 416001`,
     ) +
     "&output=embed",
   directionsUrl:
     "https://www.google.com/maps/dir/?api=1&destination=" +
     encodeURIComponent(
-      "PRINTSHUBH JUMBO ZEROX, B-6, Mahalaxmi Chamber, Near C.B. Stand, Shahupuri, Kolhapur, Maharashtra 416001",
+      `${GBP_NAME}, B-6, Mahalaxmi Chamber, Near C.B. Stand, Shahupuri, Kolhapur, Maharashtra 416001`,
     ),
   postal: {
     streetAddress: "B-6, Mahalaxmi Chamber, Near C.B. Stand, Shahupuri",
@@ -190,18 +185,17 @@ export interface GoogleReview {
  * Google search URL for the profile). ?cid= is Google's canonical permalink
  * form for a place.
  *
- * ⚠ VERIFY ONCE: click this link and confirm it opens PRINTSHUBH JUMBO
- * ZEROX. If it does not, replace it with the "Share" link from the profile.
- * It was derived from a URL parameter, not read off the profile directly. */
+ * Derived from a URL parameter; confirmed on 2026-12-12 to open the listing
+ * "Premium Print & Visual Studio". */
 export const GOOGLE_PROFILE_URL: string | null =
   "https://www.google.com/maps?cid=356093302010606742";
 
-/* Aggregate figures read off the profile on 2026-11-26: "4.9 ★ 43 Google
- * reviews" (owner screenshot; was 32 on 2026-08-23). Both are set, so the rating renders AND enters aggregateRating
+/* Aggregate figures read off the profile on 2026-12-12: "4.9 ★ 46 reviews"
+ * (was 43 on 2026-11-26, 32 on 2026-08-23). Both are set, so the rating renders AND enters aggregateRating
  * in the PrintShop schema. Refresh them together — a stale count next to a
  * live rating is what Google flags. */
 export const GOOGLE_RATING: number | null = 4.9;
-export const GOOGLE_REVIEW_COUNT: number | null = 43;
+export const GOOGLE_REVIEW_COUNT: number | null = 46;
 
 /* Still empty, deliberately. Only one review was legible in the screenshots
  * — "I Give 5 For service and the Fine Quality of work." (5★) — and the
@@ -210,7 +204,7 @@ export const GOOGLE_REVIEW_COUNT: number | null = 43;
  *
  * To switch the review cards on: open the profile → Read reviews → copy each
  * review verbatim with the reviewer's actual display name. Until then the
- * section shows the 4.9/32 aggregate and a link to read them on Google,
+ * section shows the aggregate and a link to read them on Google,
  * which is accurate on its own. */
 export const GOOGLE_REVIEWS: GoogleReview[] = [];
 
