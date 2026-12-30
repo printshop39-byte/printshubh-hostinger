@@ -3,6 +3,7 @@ import { Breadcrumbs } from "@/components/wallpapers/catalogue-frame";
 import { DesignEnquiryCta } from "@/components/wallpapers/design-enquiry-cta";
 import { DesignGrid } from "@/components/wallpapers/design-card";
 import { DesignImg } from "@/components/wallpapers/design-image";
+import { WallpaperViewer } from "@/components/wallpapers/wallpaper-viewer";
 import { withParams } from "@/components/wallpapers/catalogue-controls";
 import { catalogueUrl, categoryUrl } from "@/lib/wallpapers/catalogue";
 import type { PublicDesign, WallpaperCategory } from "@/lib/wallpapers/types";
@@ -38,13 +39,22 @@ export function DesignDetail({
       <div className="mt-4 grid gap-8 lg:grid-cols-[1.45fr_1fr] lg:items-start">
         {/* Large preview */}
         <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-          <DesignImg
-            image={design.image}
+          <WallpaperViewer
+            designId={design.id}
+            title={design.title}
+            src={design.image.src1600}
+            width={design.image.width}
+            height={design.image.height}
             alt={`${design.title} — wallpaper design ${design.id}`}
-            sizes="(min-width:1024px) 60vw, 100vw"
-            priority
-            className="h-auto w-full"
-          />
+          >
+            <DesignImg
+              image={design.image}
+              alt={`${design.title} — wallpaper design ${design.id}`}
+              sizes="(min-width:1024px) 60vw, 100vw"
+              priority
+              className="h-auto w-full"
+            />
+          </WallpaperViewer>
         </div>
 
         {/* Details + enquiry */}
