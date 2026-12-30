@@ -49,7 +49,7 @@ export function HowItWorks() {
           {tx.heading}
         </h2>
 
-        <ol className="mt-6 border-b border-brand-gold/40 sm:mt-8 md:grid md:grid-cols-3 md:gap-8 md:border-b-0">
+        <ol data-cine="rise" className="mt-6 border-b border-brand-gold/40 sm:mt-8 md:grid md:grid-cols-3 md:gap-8 md:border-b-0">
           {tx.steps.map((step, i) => (
             <li
               key={step.title}

@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppSupportButton } from "@/components/whatsapp-support-button";
 import { ShopHero } from "@/components/shop/shop-hero";
 import { HeroCollage } from "@/components/shop/hero-collage";
+import { CineMotion } from "@/components/shop/cine-motion";
 import { FeaturedDesignsStrip } from "@/components/shop/featured-designs-strip";
 import { DesignImg } from "@/components/wallpapers/design-image";
 import { FEATURED_STRIP_IDS, HERO_COLLAGE_IDS, getShowcase, showcaseAlt } from "@/lib/wallpapers/showcase";
@@ -92,12 +93,13 @@ export default async function Home() {
   const [heroDesigns, stripDesigns, [wallpaperDesign]] = await Promise.all([
     getShowcase(HERO_COLLAGE_IDS),
     getShowcase(FEATURED_STRIP_IDS),
-    getShowcase(["WP-003"]),
+    getShowcase(["WP-006"]),
   ]);
 
   return (
     <>
       <SiteHeader />
+      <CineMotion />
       {/* Scrolling updates / announcement bar — below header, above hero */}
       <main className="min-h-screen overflow-x-clip bg-brand-cream text-slate-900">
         <ShopHero collage={heroDesigns.length >= 2 ? <HeroCollage designs={heroDesigns} /> : undefined} />
@@ -112,7 +114,7 @@ export default async function Home() {
               <DesignImg
                 image={wallpaperDesign.image}
                 alt={showcaseAlt(wallpaperDesign)}
-                sizes="(min-width:1024px) 24vw, (min-width:768px) 31vw, 72vw"
+                sizes="(min-width:1280px) 1280px, (min-width:768px) 94vw, 80vw"
                 className="h-full w-full object-cover"
               />
             ) : undefined
@@ -144,7 +146,7 @@ export default async function Home() {
       </main>
       {/* Hidden while a section with its own WhatsApp call to action or
           controls it would cover is on screen. */}
-      <WhatsAppSupportButton hideNear={["#collections", "#cad-prints", "#enquiry", "#visit", "footer"]} />
+      <WhatsAppSupportButton hideNear={["#featured-designs", "#collections", "#cad-prints", "#enquiry", "#visit", "footer"]} />
       <SiteFooter />
     </>
   );

@@ -54,7 +54,7 @@ export function StudioCapabilities() {
       className="scroll-mt-20 border-t border-brand-gold/30 bg-brand-cream px-5 py-10 sm:px-8 sm:py-14 lg:py-24"
     >
       <div className="mx-auto grid max-w-7xl gap-8 sm:gap-10 lg:grid-cols-[.9fr_1.1fr] lg:items-center lg:gap-20">
-        <div>
+        <div data-cine="rise">
           <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-navy">
             <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
             {tx.eyebrow}
@@ -70,7 +70,7 @@ export function StudioCapabilities() {
           </p>
         </div>
 
-        <div className="border border-brand-gold/50 bg-white/70 px-5 py-6 sm:px-8 sm:py-8">
+        <div data-cine="rise" className="border border-brand-gold/50 bg-white/70 px-5 py-6 sm:px-8 sm:py-8">
           <p className="flex items-baseline gap-4">
             <span
               aria-hidden="true"
