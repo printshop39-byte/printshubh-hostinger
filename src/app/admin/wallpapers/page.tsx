@@ -205,7 +205,7 @@ export default async function AdminWallpapersPage({ searchParams }: { searchPara
                       // eslint-disable-next-line @next/next/no-img-element -- small admin thumbnail
                       <img src={d.image.src400} alt="" width={96} height={54} loading="lazy" className="h-14 w-24 shrink-0 rounded-md border border-slate-200 object-cover" />
                     ) : (
-                      <span className="grid h-14 w-24 shrink-0 place-items-center rounded-md bg-slate-100 text-[11px] font-bold text-slate-400">no image</span>
+                      <span className="grid h-14 w-24 shrink-0 place-items-center rounded-md bg-slate-100 text-[11px] font-bold text-slate-600">no image</span>
                     )}
                     <div className="min-w-0 flex-1 basis-48">
                       <p className="font-mono text-[11px] font-bold tracking-wider text-slate-500">{d.id}</p>
@@ -236,7 +236,7 @@ export default async function AdminWallpapersPage({ searchParams }: { searchPara
                         <input type="hidden" name="status" value={publishing ? "published" : "draft"} />
                         <ConfirmButton
                           message={confirmMessage}
-                          className={`${btn} ${publishing ? "bg-green-600 text-white" : "border border-slate-300 bg-white text-slate-700"}`}
+                          className={`${btn} ${publishing ? "bg-green-700 text-white" : "border border-slate-300 bg-white text-slate-700"}`}
                         >
                           {publishing ? "Publish" : "Unpublish"}
                         </ConfirmButton>
