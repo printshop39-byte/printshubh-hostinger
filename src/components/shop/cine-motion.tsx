@@ -59,12 +59,9 @@ export function CineMotion() {
           case "drift-b":
             el.style.transform = `translate3d(0, ${-hero * 220 * k}px, 0)`;
             break;
-          case "slide-left":
-          case "slide-right": {
-            const side = el.dataset.cine === "slide-left" ? -1 : 1;
-            el.style.transform = `translate3d(${side * left * 18 * k}%, 0, 0) scale(${1 - left * 0.22 * k})`;
+          case "settle":
+            el.style.transform = `scale(${1 + left * 0.3 * k})`;
             break;
-          }
           case "pan":
             el.style.transform = `translate3d(0, ${through * 20 * k}%, 0) scale(${1 + 0.22 * k})`;
             break;

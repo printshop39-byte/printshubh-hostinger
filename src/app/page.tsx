@@ -146,7 +146,7 @@ export default async function Home() {
       </main>
       {/* Hidden while a section with its own WhatsApp call to action or
           controls it would cover is on screen. */}
-      <WhatsAppSupportButton hideNear={["#collections", "#cad-prints", "#enquiry", "#visit", "footer"]} />
+      <WhatsAppSupportButton hideNear={["#featured-designs", "#collections", "#cad-prints", "#enquiry", "#visit", "footer"]} />
       <SiteFooter />
     </>
   );
