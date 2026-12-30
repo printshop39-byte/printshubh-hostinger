@@ -4,7 +4,7 @@
  *
  * One design per screen: each fills the viewport under the header and stays put
  * while the next one scrolls up over it (CSS `position: sticky`), with a slow
- * zoom-out from cine-motion.tsx. The pictures are cropped to fill the screen
+ * zoom-out from cine-motion.tsx. The pictures are cropped to fill their space
  * (heavily on a portrait phone); the whole artwork is on the design's page.
  * With reduced motion the screens are simply listed one after another. *
  * Renders nothing when fewer than two of the requested designs are public, so
@@ -66,23 +66,30 @@ export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[
             >
               <Link
                 href={designUrl(design.categorySlug, design.id)}
-                className="group block h-full focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-brand-gold"
+                className="group flex h-full flex-col focus-visible:outline focus-visible:outline-4 focus-visible:-outline-offset-8 focus-visible:outline-brand-gold"
               >
-                <div data-cine="settle" className="absolute inset-0">
-                  <DesignImg
-                    image={design.image}
-                    alt={showcaseAlt(design)}
-                    sizes={SIZES}
-                    low
-                    className="h-full w-full object-cover"
-                  />
+                {/* Portrait: the picture sits under the caption, so no words cover it. */}
+                <div className="relative order-2 min-h-0 flex-1 overflow-hidden landscape:absolute landscape:inset-0">
+                  <div data-cine="settle" className="absolute inset-0">
+                    <DesignImg
+                      image={design.image}
+                      alt={showcaseAlt(design)}
+                      sizes={SIZES}
+                      low
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
                 </div>
-                <div className="absolute inset-x-3 bottom-3 rounded-xl border border-brand-gold/40 bg-[rgba(16,22,19,.84)] px-5 py-4 sm:inset-x-auto sm:bottom-8 sm:left-8 sm:max-w-md sm:px-7 sm:py-5">
-                    <p aria-hidden="true" className="font-display text-2xl leading-none text-brand-gold sm:text-4xl">
+                {/* At the top, so the next screen reaches it last; it fades out just before that. */}
+                <div
+                  data-cine="caption"
+                  className="relative z-10 order-1 border-b border-brand-gold/40 px-5 py-4 transition-opacity duration-200 motion-reduce:transition-none sm:px-8 landscape:absolute landscape:left-3 landscape:top-3 landscape:max-w-md landscape:rounded-xl landscape:border landscape:bg-[rgba(16,22,19,.84)] sm:landscape:left-8 sm:landscape:top-8 sm:landscape:px-7 sm:landscape:py-5 [@media(max-height:500px)]:!top-2 [@media(max-height:500px)]:!py-2"
+                >
+                    <p aria-hidden="true" className="font-display text-2xl leading-none text-brand-gold sm:text-4xl [@media(max-height:500px)]:hidden">
                       {String(i + 1).padStart(2, "0")}
                     </p>
-                    <p className="mt-2 font-mono text-[11px] font-bold tracking-[0.18em] text-brand-gold-light">{design.id}</p>
-                    <h3 className="mt-1 font-display text-[1.6rem] leading-tight text-ivory sm:text-4xl">{design.title}</h3>
+                    <p className="mt-2 [@media(max-height:500px)]:mt-0 font-mono text-[11px] font-bold tracking-[0.18em] text-brand-gold-light">{design.id}</p>
+                    <h3 className="mt-1 font-display text-[1.6rem] leading-tight text-ivory sm:text-4xl [@media(max-height:500px)]:text-xl">{design.title}</h3>
                     <p className="mt-1 text-sm text-ivory">
                       {nameBySlug.get(design.categorySlug)}
                       {note ? <span className="italic text-brand-gold-light"> · {note}</span> : null}

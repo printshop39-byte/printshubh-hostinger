@@ -8,9 +8,10 @@
  * hijacking: a passive scroll listener, one animation frame, transforms only.
  *
  * Positions are read from offsetTop, which ignores transforms, so moving an
- * element never changes its own measurement. Nothing is hidden or faded: if
- * this script never runs, or the visitor asks for reduced motion, the page is
- * simply still. Phones get half the distance.
+ * element never changes its own measurement. The one fade is a featured
+ * caption, just before the next screen would cut through it. If this script
+ * never runs, or the visitor asks for reduced motion, the page is simply
+ * still. Phones get half the distance.
  */
 
 import { useEffect } from "react";
@@ -42,6 +43,7 @@ export function CineMotion() {
       elements.forEach((el, i) => {
         if (reduced.matches) {
           el.style.transform = "";
+          el.style.opacity = "";
           return;
         }
         const { top, height } = boxes[i];
@@ -50,6 +52,13 @@ export function CineMotion() {
         const through = clamp((y + vh - top) / (vh + height)) - 0.5;
 
         switch (el.dataset.cine) {
+          case "caption": {
+            // Sticky screens: only the live rectangles say where the next one is.
+            const next = el.closest("li")?.nextElementSibling;
+            const covered = next && next.getBoundingClientRect().top < el.getBoundingClientRect().bottom + 8;
+            el.style.opacity = covered ? "0" : "";
+            break;
+          }
           case "zoom":
             el.style.transform = `translate3d(0, ${hero * 10 * k}%, 0) scale(${1 + hero * 0.3 * k})`;
             break;
