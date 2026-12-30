@@ -12,9 +12,10 @@
  * COLLAGE SLOT. The homepage may pass a `collage` (a server-rendered set of
  * real, published wallpaper DESIGN PREVIEWS, see hero-collage.tsx). These are
  * previews from the catalogue, never photographs of finished work, and the
- * collage says so. With a collage the text sits on the left and the collage on
- * the right (below the buttons on phones and tablets) and the three facts run
- * as a strip underneath; without one, the original layout is used unchanged.
+ * collage says so. With a collage the hero is a full-width split: the text on
+ * the left and the wallpaper "wall" filling the right (below the buttons on
+ * phones and tablets), with the three facts as a strip underneath; without one,
+ * the original layout is used unchanged.
  *
  * Every fact is checked against something real:
  *   - "1996": the Google Business Profile opening date (ESTABLISHED).
@@ -26,7 +27,8 @@
  * is the page's existing on-page heading and part of its SEO.
  *
  * Nothing here waits for an animation. `.ps-enter` is a lift only (no
- * opacity), so the text is readable from the first paint.
+ * opacity), so the text is readable from the first paint. The `.cine-*`
+ * classes are scroll-driven CSS (globals.css).
  */
 
 import { HashLink } from "@/components/hash-link";
@@ -63,9 +65,9 @@ const copy: {
 };
 
 const PRIMARY =
-  "ps-enter inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-forest px-6 text-base font-black text-white transition hover:bg-forest-deep sm:w-auto motion-reduce:transform-none";
+  "ps-enter inline-flex whitespace-nowrap min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-forest px-6 text-base font-black text-white transition hover:bg-forest-deep sm:w-auto motion-reduce:transform-none";
 const SECONDARY =
-  "ps-enter inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-forest px-6 text-base font-black text-ink transition hover:bg-forest/5 sm:w-auto motion-reduce:transform-none";
+  "ps-enter inline-flex whitespace-nowrap min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-forest px-6 text-base font-black text-ink transition hover:bg-forest/5 sm:w-auto motion-reduce:transform-none";
 
 export function ShopHero({ collage }: { collage?: React.ReactNode }) {
   const tx = copy;
@@ -87,7 +89,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
           </p>
 
           <h1
-            className="ps-enter mt-5 max-w-3xl text-[clamp(2.25rem,10.5vw,4.4rem)] font-black leading-[1.05] tracking-[-0.035em]"
+            className="ps-enter mt-5 max-w-3xl text-[clamp(2.25rem,10.5vw,4.4rem)] font-black leading-[1.05] tracking-[-0.035em] lg:text-[clamp(2.75rem,4.2vw,4.4rem)]"
             style={{ "--ps-delay": "60ms" } as React.CSSProperties}
           >
             {tx.headlineStart}
@@ -109,7 +111,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
           </p>
 
           <div
-            className="mt-8 flex flex-col gap-3 sm:flex-row"
+            className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap"
             style={{ "--ps-delay": "210ms" } as React.CSSProperties}
           >
             <HashLink href="/#collections" onClick={() => track("collections")} className={PRIMARY}>
@@ -128,7 +130,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
         <dl
           className={
             hasCollage
-              ? "mt-10 grid grid-cols-3 border-t border-sand pt-6 lg:mt-12"
+              ? "mx-auto grid max-w-7xl grid-cols-3 border-t border-sand px-5 py-7 sm:px-8 lg:py-9"
               : "grid grid-cols-3 border-t border-sand pt-6 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
           }
         >
@@ -162,18 +164,20 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
   );
 
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-ivory-bright text-ink">
+    <section id="top" className="cine-hero relative isolate overflow-hidden bg-ivory-bright text-ink">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-brand-gold/60" />
 
       {hasCollage ? (
-        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-14 lg:pb-12 lg:pt-16 min-[75rem]:max-w-[90rem]">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14 min-[75rem]:grid-cols-[minmax(532px,.8fr)_minmax(0,1.2fr)]">
-            {text}
+        <>
+          <div className="grid lg:min-h-[min(calc(100svh-6rem),48rem)] lg:grid-cols-[minmax(27rem,5fr)_minmax(0,7fr)] min-[75rem]:grid-cols-[minmax(532px,5fr)_minmax(0,7fr)]">
+            <div className="flex items-center px-5 pb-8 pt-10 sm:px-8 sm:pt-14 lg:py-12 lg:pl-[max(2rem,calc((100vw-90rem)/2))] lg:pr-10 xl:pl-[max(4rem,calc((100vw-90rem)/2))]">
+              {text}
+            </div>
             {/* Below the buttons on phones and tablets, beside the text on desktop. */}
-            <div className="max-sm:-mx-3">{collage}</div>
+            {collage}
           </div>
           {facts}
-        </div>
+        </>
       ) : (
         <div className="relative mx-auto grid max-w-7xl gap-10 px-5 pb-12 pt-10 sm:px-8 sm:pb-16 sm:pt-14 lg:grid-cols-[1.3fr_.7fr] lg:gap-16 lg:py-24">
           {text}

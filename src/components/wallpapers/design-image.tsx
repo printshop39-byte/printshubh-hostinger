@@ -15,6 +15,7 @@ export function DesignImg({
   sizes,
   eager = false,
   priority = false,
+  low = false,
   className,
 }: {
   image: DesignImage;
@@ -29,6 +30,8 @@ export function DesignImg({
    * competing with the hero for bandwidth. Implies eager.
    */
   priority?: boolean;
+  /** True for decorative images that should not compete with the main one. */
+  low?: boolean;
   className?: string;
 }) {
   return (
@@ -42,7 +45,7 @@ export function DesignImg({
       alt={alt}
       loading={eager || priority ? "eager" : "lazy"}
       decoding="async"
-      fetchPriority={priority ? "high" : "auto"}
+      fetchPriority={priority ? "high" : low ? "low" : "auto"}
       className={className}
     />
   );

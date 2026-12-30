@@ -1,6 +1,6 @@
 /**
- * HeroCollage — a small collage of real, published wallpaper design previews for
- * the homepage hero (server component; the hero itself is a client component and
+ * HeroCollage — the hero's wallpaper "wall": one large real, published design
+ * preview with two smaller ones floating over it (server component; the hero itself is a client component and
  * receives this as a slot).
  *
  * WHAT IT IS AND IS NOT
@@ -9,13 +9,13 @@
  *   so. Nothing here implies otherwise.
  *
  * CROP
- *   The tiles are decorative, so a controlled crop is accepted: each tile is
- *   16:10, which trims a 16:9 design by under 6% top and bottom. Cards in the
- *   catalogue itself still show the whole artwork.
+ *   The large tile fills the hero and is deliberately cropped (object-cover);
+ *   the floating tiles are 16:10. The whole artwork is on the design's own page
+ *   and in the catalogue.
  *
  * Designs come from getShowcase() (published only). Each tile links to the
- * design's own page. Tile sizes are fixed by aspect-ratio, so nothing shifts
- * while images load.
+ * design's own page. Tile sizes come from aspect-ratio or the grid, so nothing
+ * shifts while images load.
  */
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -29,26 +29,27 @@ function Tile({
   sizes,
   priority = false,
   className = "",
+  imageClassName = "",
 }: {
   design: PublicDesign;
   sizes: string;
   priority?: boolean;
   className?: string;
+  imageClassName?: string;
 }) {
   return (
     <Link
       href={designUrl(design.categorySlug, design.id)}
-      className={`group relative block overflow-hidden rounded-xl bg-brand-gold-light shadow-lg shadow-forest-deep/15 ring-1 ring-brand-gold/50 transition hover:ring-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${className}`}
+      className={`group block overflow-hidden bg-brand-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-gold ${className}`}
     >
-      <div className="aspect-[16/10]">
-        <DesignImg
-          image={design.image}
-          alt={showcaseAlt(design)}
-          sizes={sizes}
-          priority={priority}
-          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none"
-        />
-      </div>
+      <DesignImg
+        image={design.image}
+        alt={showcaseAlt(design)}
+        sizes={sizes}
+        priority={priority}
+        low={!priority}
+        className={`h-full w-full object-cover ${imageClassName}`}
+      />
     </Link>
   );
 }
@@ -57,14 +58,23 @@ export function HeroCollage({ designs }: { designs: PublicDesign[] }) {
   const [a, b, c] = designs;
   if (!a) return null;
 
+  const float =
+    "absolute aspect-[16/10] w-[44%] rounded-lg shadow-2xl shadow-forest-deep/50 ring-4 ring-ivory-bright sm:ring-[6px] lg:w-[31%]";
+
   return (
-    <div>
-      <div className="grid grid-cols-2 gap-3 sm:gap-4">
-        <Tile design={a} className="col-span-2" sizes="(min-width:1024px) 45vw, 100vw" priority />
-        {b && <Tile design={b} sizes="(min-width:1024px) 22vw, 50vw" />}
-        {c && <Tile design={c} sizes="(min-width:1024px) 22vw, 50vw" />}
+    <div className="flex min-w-0 flex-col">
+      <div className="relative aspect-[4/3] flex-1 overflow-hidden sm:aspect-[16/10] lg:aspect-auto">
+        <Tile
+          design={a}
+          sizes="(min-width:1024px) 70vw, 100vw"
+          priority
+          className="!absolute inset-0"
+          imageClassName="cine-zoom"
+        />
+        {b && <Tile design={b} sizes="(min-width:1024px) 20vw, 44vw" className={`cine-drift-a bottom-[8%] left-[5%] ${float}`} />}
+        {c && <Tile design={c} sizes="(min-width:1024px) 20vw, 44vw" className={`cine-drift-b bottom-[26%] right-[5%] ${float}`} />}
       </div>
-      <p className="mt-2 flex flex-wrap items-center justify-between gap-x-4 text-[11px] leading-4 text-ink-muted max-sm:px-3">
+      <p className="flex flex-wrap items-center justify-between gap-x-4 px-5 pt-1 text-[11px] leading-4 text-ink-muted sm:px-8 lg:px-4">
         <span>AI-assisted design previews from the PRINTSHUBH catalogue, including Madhubani-inspired and Pichwai-inspired designs.</span>
         <Link
           href={catalogueUrl()}

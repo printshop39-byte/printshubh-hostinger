@@ -61,10 +61,10 @@ export function HomeEnquiry() {
     <section
       id="enquiry"
       aria-labelledby="enquiry-heading"
-      className="scroll-mt-20 border-t border-brand-gold/60 bg-sand px-5 py-10 text-ink sm:px-8 sm:py-14 lg:py-16"
+      className="cine-block scroll-mt-20 border-t border-brand-gold/60 bg-sand px-5 py-10 text-ink sm:px-8 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-7xl">
-        <div>
+        <div className="cine-rise">
           <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-gold-ink">
             <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
             {tx.eyebrow}

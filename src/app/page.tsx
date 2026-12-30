@@ -92,7 +92,7 @@ export default async function Home() {
   const [heroDesigns, stripDesigns, [wallpaperDesign]] = await Promise.all([
     getShowcase(HERO_COLLAGE_IDS),
     getShowcase(FEATURED_STRIP_IDS),
-    getShowcase(["WP-003"]),
+    getShowcase(["WP-006"]),
   ]);
 
   return (
@@ -112,7 +112,7 @@ export default async function Home() {
               <DesignImg
                 image={wallpaperDesign.image}
                 alt={showcaseAlt(wallpaperDesign)}
-                sizes="(min-width:1024px) 24vw, (min-width:768px) 31vw, 72vw"
+                sizes="(min-width:1280px) 1280px, (min-width:768px) 94vw, 80vw"
                 className="h-full w-full object-cover"
               />
             ) : undefined
