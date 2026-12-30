@@ -38,6 +38,10 @@
   --container-content: 64rem;
   --container-reading: 42rem;
 
+  /* Depth + motion (header and navigation panel) */
+  --shadow-panel: 0 24px 48px rgba(5, 24, 17, 0.45);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Section rhythm (8px system) */
   --section-y: 4rem;
   --section-y-lg: 6rem;

@@ -7,12 +7,15 @@
  * Structure: brand wordmark · primary nav · search · WhatsApp CTA. (There is no
  * language toggle: the public site is English-only.)
  *
+ * "Collections" opens a panel listing every collection (lib/collections.ts). The
+ * panel is always in the HTML, only invisible while closed, so its links are
+ * crawlable and it costs no extra request. See DESIGN_SYSTEM.md.
+ *
  * The nav is split into `primary` and `more`:
- *   - primary  — the four service categories plus About/Contact. These are
- *                what the shop wants a first-time visitor to see, so they
- *                get the desktop bar.
- *   - more     — the counter services, FAQ and support. Still one tap away
- *                in the mobile sheet and always present in the footer.
+ *   - primary  : Home, Collections, Wallpapers, About, Contact. The desktop bar
+ *                (1024px up) shows them without Home; the logo goes home.
+ *   - more     : the counter services, FAQ and support. In the mobile menu and
+ *                the footer; the three services are also in the collections panel.
  *
  * Scroll behaviour: past ~12px the bar loses a little height, gains a blur
  * and a stronger border. It is a CSS transition on a boolean, not a
@@ -22,7 +25,9 @@
 import Link from "next/link";
 import { HashLink } from "@/components/hash-link";
 import { useEffect, useRef, useState } from "react";
-import { Menu, MessageCircle, X } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowRight, ChevronDown, Menu, MessageCircle, X } from "lucide-react";
+import { COLLECTIONS } from "@/lib/collections";
 import { buildWhatsAppUrl } from "@/lib/whatsapp";
 import { trackWhatsAppLead } from "@/components/meta-pixel";
 import { SiteSearch } from "@/components/site-search";
@@ -33,19 +38,15 @@ interface NavItem {
   href: string;
 }
 
-/* Shown in the desktop bar AND at the top of the mobile sheet.
- *
- * Stage-4 rebrand (owner decision): the desktop bar now reads Home,
- * Collections, About, Contact only — the Premium Studio identity, not a
- * service-centre list. Printing & Xerox / Photo / Digital Services moved
- * into `more` below: still one tap away in the mobile sheet and still
- * linked from the footer on every page, so nothing stopped being
- * reachable — this is a navigation-prominence change only. */
-const primary: NavItem[] = [
+/* Shown in the desktop bar AND in the mobile sheet, in this order. The entry
+ * with `panel` opens the collections list instead of navigating. `match` is the
+ * path prefix that marks the entry as the current section. */
+const primary: (NavItem & { panel?: boolean; match?: string })[] = [
   { label: "Home", href: "/" },
-  { label: "Collections", href: "/#collections" },
-  { label: "About", href: "/about" },
-  { label: "Contact", href: "/contact" },
+  { label: "Collections", href: "/#collections", panel: true, match: "/collections/" },
+  { label: "Wallpapers", href: "/wallpapers", match: "/wallpapers" },
+  { label: "About", href: "/about", match: "/about" },
+  { label: "Contact", href: "/contact", match: "/contact" },
 ];
 
 /* Mobile sheet only — the pages that used to sit in the desktop bar and
@@ -63,6 +64,92 @@ const waMessage: string = "Hello PrintShubh, I would like to ask about a service
 const menuLabel: string = "Menu";
 const moreLabel: string = "More";
 
+const desktopLink =
+  "relative inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold transition after:absolute after:bottom-2.5 after:left-0 after:h-[2px] after:bg-brand-gold after:transition-all after:duration-300 hover:text-brand-gold hover:after:w-full motion-reduce:after:transition-none";
+const sheetLink =
+  "flex min-h-[56px] items-center font-display text-[19px] font-normal text-ivory transition active:text-brand-gold";
+const linkState = (active: boolean) => (active ? "text-brand-gold after:w-full" : "text-ivory after:w-0");
+
+/* Desktop list of the collections, with the design catalogue beside it. */
+function CollectionsPanel({
+  open,
+  pathname,
+  onNavigate,
+}: {
+  open: boolean;
+  pathname: string | null;
+  onNavigate: () => void;
+}) {
+  return (
+    <div
+      id="collections-panel"
+      className={`absolute inset-x-4 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-b-2xl border border-t-0 border-brand-gold/40 bg-forest-deep shadow-[var(--shadow-panel)] transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-luxury)] motion-reduce:transition-none sm:inset-x-8 ${
+        open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
+      }`}
+    >
+      <div className="grid grid-cols-[minmax(0,1fr)_17rem] gap-8 p-6">
+        <ul className="grid grid-cols-2 content-start gap-x-6 gap-y-1">
+          {COLLECTIONS.map((c) => {
+            const href = `/collections/${c.slug}`;
+            const current = pathname === href;
+            return (
+              <li key={c.slug}>
+                <Link
+                  href={href}
+                  onClick={onNavigate}
+                  aria-current={current ? "page" : undefined}
+                  className="group block rounded-lg border border-transparent px-3 py-2.5 transition hover:border-brand-gold/40 hover:bg-forest"
+                >
+                  <span
+                    className={`block font-display text-[18px] group-hover:text-brand-gold ${current ? "text-brand-gold" : "text-ivory"}`}
+                  >
+                    {c.shortTitle.en}
+                  </span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-ivory/70">{c.tagline.en}</span>
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div className="flex flex-col rounded-xl border border-brand-gold/30 bg-forest p-5">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-gold">Design catalogue</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-ivory/80">
+            Browse wallpaper designs by style, then ask for your wall size.
+          </p>
+          <Link href="/wallpapers" onClick={onNavigate} className="btn btn-primary mt-4">
+            Browse designs
+            <ArrowRight className="size-4" aria-hidden="true" />
+          </Link>
+          <HashLink
+            href="/#collections"
+            onClick={onNavigate}
+            className="mt-2 inline-flex min-h-[44px] items-center text-[13.5px] font-semibold text-ivory hover:text-brand-gold"
+          >
+            All collections
+          </HashLink>
+          <p className="mt-auto border-t border-ivory/15 pt-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-gold">
+            At the counter
+          </p>
+          <ul className="mt-1">
+            {more.slice(0, 3).map((item) => (
+              <li key={item.href}>
+                <Link
+                  href={item.href}
+                  onClick={onNavigate}
+                  className="flex min-h-[32px] items-center text-[13.5px] text-ivory/85 hover:text-brand-gold"
+                >
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -71,6 +158,35 @@ export function SiteHeader() {
   // focus trap below.
   const sheetRef = useRef<HTMLDivElement>(null);
   const toggleRef = useRef<HTMLButtonElement>(null);
+
+  /* The collections panel remembers the path it was opened on, so it is closed
+   * on any other page without an effect. */
+  const pathname = usePathname();
+  const [panelPath, setPanelPath] = useState<string | null>(null);
+  const panelOpen = panelPath !== null && panelPath === pathname;
+  const panelRef = useRef<HTMLDivElement>(null);
+  const panelToggleRef = useRef<HTMLButtonElement>(null);
+  const closePanel = () => setPanelPath(null);
+  // Forget it once the path changes, so Back/Forward does not bring the panel back.
+  if (panelPath !== null && panelPath !== pathname) setPanelPath(null);
+
+  useEffect(() => {
+    if (!panelOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setPanelPath(null);
+      panelToggleRef.current?.focus({ preventScroll: true });
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (!panelRef.current?.contains(e.target as Node)) setPanelPath(null);
+    };
+    window.addEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onPointer);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onPointer);
+    };
+  }, [panelOpen]);
 
   /* Compact-on-scroll. Passive listener + a boolean means we touch the DOM
    * only on the two frames where the state actually flips. */
@@ -82,7 +198,14 @@ export function SiteHeader() {
   }, []);
 
   // The search overlay opened (button, "/" or Ctrl+K): close the menu so only one is ever open.
-  useEffect(() => closeWhenOtherOpens("menu", () => setOpen(false)), []);
+  useEffect(
+    () =>
+      closeWhenOtherOpens("menu", () => {
+        setOpen(false);
+        setPanelPath(null);
+      }),
+    [],
+  );
 
   /* The open sheet is a modal dialog, so it has to behave like one:
    *
@@ -210,16 +333,51 @@ export function SiteHeader() {
         </Link>
 
         {/* Desktop nav */}
-        <nav aria-label="Main navigation" className="hidden items-center gap-6 xl:flex">
-          {primary.slice(1).map((item) => (
-            <HashLink
-              key={item.href}
-              href={item.href}
-              className="relative inline-flex min-h-[44px] items-center text-[14px] font-semibold text-ivory transition after:absolute after:bottom-2.5 after:left-0 after:h-[2px] after:w-0 after:bg-brand-gold after:transition-all after:duration-300 hover:text-brand-gold hover:after:w-full motion-reduce:after:transition-none"
-            >
-              {item.label}
-            </HashLink>
-          ))}
+        <nav aria-label="Main navigation" className="hidden items-center gap-6 lg:flex xl:gap-8">
+          {primary.slice(1).map((item) => {
+            const active = item.match ? pathname?.startsWith(item.match) === true : false;
+            if (!item.panel) {
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  className={`${desktopLink} ${linkState(active)}`}
+                >
+                  {item.label}
+                </Link>
+              );
+            }
+            return (
+              <div
+                key={item.href}
+                ref={panelRef}
+                onBlur={(e) => {
+                  if (e.relatedTarget && !e.currentTarget.contains(e.relatedTarget)) closePanel();
+                }}
+              >
+                <button
+                  ref={panelToggleRef}
+                  type="button"
+                  aria-expanded={panelOpen}
+                  aria-controls="collections-panel"
+                  onClick={() => {
+                    if (panelOpen) return closePanel();
+                    announceOverlay("menu");
+                    setPanelPath(pathname);
+                  }}
+                  className={`${desktopLink} ${linkState(active || panelOpen)}`}
+                >
+                  {item.label}
+                  <ChevronDown
+                    className={`size-4 transition-transform motion-reduce:transition-none ${panelOpen ? "rotate-180" : ""}`}
+                    aria-hidden="true"
+                  />
+                </button>
+                <CollectionsPanel open={panelOpen} pathname={pathname} onNavigate={closePanel} />
+              </div>
+            );
+          })}
         </nav>
 
         {/* Right cluster */}
@@ -248,7 +406,7 @@ export function SiteHeader() {
             aria-label={menuLabel}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-ivory/35 text-ivory transition hover:border-brand-gold hover:text-brand-gold xl:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-lg border border-ivory/35 text-ivory transition hover:border-brand-gold hover:text-brand-gold lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -266,7 +424,7 @@ export function SiteHeader() {
           role="dialog"
           aria-modal="true"
           aria-label={menuLabel}
-          className={`fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-brand-gold/40 bg-forest px-5 pb-28 pt-5 sm:px-8 xl:hidden ${
+          className={`fixed inset-x-0 bottom-0 z-40 overflow-y-auto border-t border-brand-gold/40 bg-forest px-5 pb-28 pt-5 sm:px-8 lg:hidden ${
             // Starts flush under the bar, whichever height the bar is at.
             scrolled ? "top-14" : "top-[68px]"
           }`}
@@ -275,13 +433,49 @@ export function SiteHeader() {
           <ul className="flex flex-col">
             {primary.map((item) => (
               <li key={item.href}>
-                <HashLink
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="flex min-h-[56px] items-center border-b border-ivory/15 font-display text-[19px] font-normal text-ivory transition active:text-brand-gold"
-                >
-                  {item.label}
-                </HashLink>
+                {item.panel ? (
+                  <details className="group border-b border-ivory/15">
+                    <summary className={`${sheetLink} cursor-pointer list-none justify-between [&::-webkit-details-marker]:hidden`}>
+                      {item.label}
+                      <ChevronDown
+                        className="size-5 text-brand-gold transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                        aria-hidden="true"
+                      />
+                    </summary>
+                    <ul className="pb-3">
+                      {COLLECTIONS.map((c) => (
+                        <li key={c.slug}>
+                          <Link
+                            href={`/collections/${c.slug}`}
+                            onClick={() => setOpen(false)}
+                            className="flex min-h-[44px] items-center pl-3 text-[15px] font-medium text-ivory/85 transition active:text-brand-gold"
+                          >
+                            {c.shortTitle.en}
+                          </Link>
+                        </li>
+                      ))}
+                      <li>
+                        <HashLink
+                          href={item.href}
+                          onClick={() => setOpen(false)}
+                          className="flex min-h-[44px] items-center gap-2 pl-3 text-[14px] font-semibold text-brand-gold"
+                        >
+                          All collections
+                          <ArrowRight className="size-4" aria-hidden="true" />
+                        </HashLink>
+                      </li>
+                    </ul>
+                  </details>
+                ) : (
+                  <HashLink
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    aria-current={pathname === item.href ? "page" : undefined}
+                    className={`${sheetLink} border-b border-ivory/15`}
+                  >
+                    {item.label}
+                  </HashLink>
+                )}
               </li>
             ))}
           </ul>
