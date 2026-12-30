@@ -27,8 +27,8 @@
  * is the page's existing on-page heading and part of its SEO.
  *
  * Nothing here waits for an animation. `.ps-enter` is a lift only (no
- * opacity), so the text is readable from the first paint. The `.cine-*`
- * classes are scroll-driven CSS (globals.css).
+ * opacity), so the text is readable from the first paint. Scroll movement is
+ * added by cine-motion.tsx.
  */
 
 import { HashLink } from "@/components/hash-link";
@@ -164,7 +164,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
   );
 
   return (
-    <section id="top" className="cine-hero relative isolate overflow-hidden bg-ivory-bright text-ink">
+    <section id="top" className="relative isolate overflow-hidden bg-ivory-bright text-ink">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-brand-gold/60" />
 
       {hasCollage ? (

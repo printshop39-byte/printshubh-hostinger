@@ -73,12 +73,12 @@ export function CadPrintsSection() {
       id="cad-prints"
       data-surface="dark"
       aria-labelledby="cad-heading"
-      className="cine-block relative isolate scroll-mt-20 overflow-hidden bg-[#0f172a] text-white"
+      className="relative isolate scroll-mt-20 overflow-hidden bg-[#0f172a] text-white"
     >
       <div aria-hidden="true" className={`absolute inset-0 -z-10 ${GRID}`} />
 
       <div className="relative mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:px-8 lg:grid-cols-[1.1fr_.9fr] lg:items-center lg:gap-20 lg:py-24">
-        <div className="cine-rise">
+        <div data-cine="rise">
           <p className="flex items-center gap-3 font-mono text-[12px] font-bold uppercase tracking-[0.2em] text-brand-gold-light">
             <span aria-hidden="true" className="relative block h-3 w-12 shrink-0">
               <span className="absolute inset-x-0 top-1/2 h-px bg-brand-gold" />
@@ -118,7 +118,7 @@ export function CadPrintsSection() {
           </a>
         </div>
 
-        <div className="cine-rise relative">
+        <div data-cine="rise" className="relative">
           <span aria-hidden="true" className={`${MARK} -left-2 -top-2 border-l border-t`} />
           <span aria-hidden="true" className={`${MARK} -right-2 -top-2 border-r border-t`} />
           <span aria-hidden="true" className={`${MARK} -bottom-2 -left-2 border-b border-l`} />

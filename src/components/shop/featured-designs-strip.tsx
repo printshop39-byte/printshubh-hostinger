@@ -4,8 +4,8 @@
  *
  * A dark "gallery wall": each design is a large framed scene, alternating sides
  * from `lg`, stacked on smaller screens. The WHOLE artwork is shown at its own
- * proportions on a warm mat, never cropped. The reveal is scroll-driven CSS
- * (globals.css, `.cine-*`).
+ * proportions on a warm mat, never cropped. Each frame slides in from its side
+ * while scrolling (cine-motion.tsx).
  *
  * Renders nothing when fewer than two of the requested designs are public, so
  * the homepage never shows an empty shell.
@@ -29,10 +29,10 @@ export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[
       id="featured-designs"
       data-surface="dark"
       aria-labelledby="featured-designs-heading"
-      className="cine-block scroll-mt-20 bg-forest-deep px-5 py-14 text-ivory sm:px-8 sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-forest-deep px-5 py-14 text-ivory sm:px-8 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="cine-rise flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
+        <div data-cine="rise" className="flex flex-wrap items-end justify-between gap-x-6 gap-y-3">
           <div>
             <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-gold">
               <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
@@ -59,7 +59,7 @@ export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[
             const note = STYLE_NOTE[design.id];
             const flip = i % 2 === 1;
             return (
-              <li key={design.id} className="cine-scene">
+              <li key={design.id}>
                 <Link
                   href={designUrl(design.categorySlug, design.id)}
                   className={`group grid gap-5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-gold lg:items-end lg:gap-12 ${
@@ -67,7 +67,8 @@ export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[
                   }`}
                 >
                   <div
-                    className={`cine-art bg-ivory-bright p-2 shadow-2xl shadow-black/40 ring-1 ring-brand-gold/60 sm:p-3.5 ${flip ? "lg:order-2" : ""}`}
+                    data-cine={flip ? "slide-right" : "slide-left"}
+                    className={`bg-ivory-bright p-2 shadow-2xl shadow-black/40 ring-1 ring-brand-gold/60 sm:p-3.5 ${flip ? "lg:order-2" : ""}`}
                   >
                     <div className="overflow-hidden">
                       <DesignImg
@@ -79,7 +80,7 @@ export async function FeaturedDesignsStrip({ designs }: { designs: PublicDesign[
                       />
                     </div>
                   </div>
-                  <div className={`cine-rise border-b border-brand-gold/50 pb-4 ${flip ? "lg:text-right" : ""}`}>
+                  <div data-cine="rise" className={`border-b border-brand-gold/50 pb-4 ${flip ? "lg:text-right" : ""}`}>
                     <p aria-hidden="true" className="font-display text-5xl leading-none text-brand-gold lg:text-7xl">
                       {String(i + 1).padStart(2, "0")}
                     </p>

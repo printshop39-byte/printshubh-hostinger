@@ -29,17 +29,19 @@ function Tile({
   sizes,
   priority = false,
   className = "",
-  imageClassName = "",
+  cine,
 }: {
   design: PublicDesign;
   sizes: string;
   priority?: boolean;
   className?: string;
-  imageClassName?: string;
+  /** Scroll movement, see cine-motion.tsx. */
+  cine?: "zoom" | "drift-a" | "drift-b";
 }) {
   return (
     <Link
       href={designUrl(design.categorySlug, design.id)}
+      data-cine={cine}
       className={`group block overflow-hidden bg-brand-gold-light focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-brand-gold ${className}`}
     >
       <DesignImg
@@ -48,7 +50,7 @@ function Tile({
         sizes={sizes}
         priority={priority}
         low={!priority}
-        className={`h-full w-full object-cover ${imageClassName}`}
+        className="h-full w-full object-cover"
       />
     </Link>
   );
@@ -69,10 +71,10 @@ export function HeroCollage({ designs }: { designs: PublicDesign[] }) {
           sizes="(min-width:1024px) 70vw, 100vw"
           priority
           className="!absolute inset-0"
-          imageClassName="cine-zoom"
+          cine="zoom"
         />
-        {b && <Tile design={b} sizes="(min-width:1024px) 20vw, 44vw" className={`cine-drift-a bottom-[8%] left-[5%] ${float}`} />}
-        {c && <Tile design={c} sizes="(min-width:1024px) 20vw, 44vw" className={`cine-drift-b bottom-[26%] right-[5%] ${float}`} />}
+        {b && <Tile design={b} sizes="(min-width:1024px) 20vw, 44vw" cine="drift-a" className={`bottom-[8%] left-[5%] ${float}`} />}
+        {c && <Tile design={c} sizes="(min-width:1024px) 20vw, 44vw" cine="drift-b" className={`bottom-[26%] right-[5%] ${float}`} />}
       </div>
       <p className="flex flex-wrap items-center justify-between gap-x-4 px-5 pt-1 text-[11px] leading-4 text-ink-muted sm:px-8 lg:px-4">
         <span>AI-assisted design previews from the PRINTSHUBH catalogue, including Madhubani-inspired and Pichwai-inspired designs.</span>

@@ -35,7 +35,7 @@ export function HowItWorks() {
     <section
       id="process"
       aria-labelledby="process-heading"
-      className="cine-block scroll-mt-20 bg-white px-5 py-10 sm:px-8 sm:py-14 lg:py-16"
+      className="scroll-mt-20 bg-white px-5 py-10 sm:px-8 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-7xl">
         <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-navy">
@@ -49,7 +49,7 @@ export function HowItWorks() {
           {tx.heading}
         </h2>
 
-        <ol className="cine-rise mt-6 border-b border-brand-gold/40 sm:mt-8 md:grid md:grid-cols-3 md:gap-8 md:border-b-0">
+        <ol data-cine="rise" className="mt-6 border-b border-brand-gold/40 sm:mt-8 md:grid md:grid-cols-3 md:gap-8 md:border-b-0">
           {tx.steps.map((step, i) => (
             <li
               key={step.title}

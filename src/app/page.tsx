@@ -4,6 +4,7 @@ import { SiteFooter } from "@/components/site-footer";
 import { WhatsAppSupportButton } from "@/components/whatsapp-support-button";
 import { ShopHero } from "@/components/shop/shop-hero";
 import { HeroCollage } from "@/components/shop/hero-collage";
+import { CineMotion } from "@/components/shop/cine-motion";
 import { FeaturedDesignsStrip } from "@/components/shop/featured-designs-strip";
 import { DesignImg } from "@/components/wallpapers/design-image";
 import { FEATURED_STRIP_IDS, HERO_COLLAGE_IDS, getShowcase, showcaseAlt } from "@/lib/wallpapers/showcase";
@@ -98,6 +99,7 @@ export default async function Home() {
   return (
     <>
       <SiteHeader />
+      <CineMotion />
       {/* Scrolling updates / announcement bar — below header, above hero */}
       <main className="min-h-screen overflow-x-clip bg-brand-cream text-slate-900">
         <ShopHero collage={heroDesigns.length >= 2 ? <HeroCollage designs={heroDesigns} /> : undefined} />

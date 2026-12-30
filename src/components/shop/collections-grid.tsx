@@ -16,8 +16,8 @@
  *   card in plain sage with a hairline gold frame: no picture is invented.
  *
  * NOTHING WAITS FOR AN ANIMATION
- *   Plain server-rendered markup; hover, plus a scroll-driven lift on desktop
- *   (globals.css, `.cine-*`). Nothing fades.
+ *   Plain server-rendered markup; hover, plus scroll movement of the cards and
+ *   their pictures (cine-motion.tsx). Nothing fades.
  *
  * `id="collections"` is load-bearing: the header, the bottom nav, the hero and
  * every collection page's breadcrumb link to `/#collections`.
@@ -48,10 +48,10 @@ export function CollectionsGrid({ wallpaperVisual }: { wallpaperVisual?: React.R
       id="collections"
       ref={sectionRef}
       aria-labelledby="collections-grid-heading"
-      className="cine-block scroll-mt-20 bg-sand px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
+      className="scroll-mt-20 bg-sand px-5 py-14 sm:px-8 sm:py-20 lg:py-28"
     >
       <div className="mx-auto max-w-7xl">
-        <div className="cine-rise">
+        <div data-cine="rise">
           <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-gold-ink">
             <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
             {tx.eyebrow}
@@ -72,15 +72,17 @@ export function CollectionsGrid({ wallpaperVisual }: { wallpaperVisual?: React.R
             const isPreview = Boolean(wallpaper) || Boolean(photo && collection.photosAreDesignPreviews);
             const wide = i === 0;
             return (
-              <li key={collection.key} className={`cine-card ${wide ? "md:col-span-2" : ""}`}>
+              <li key={collection.key} className={wide ? "md:col-span-2" : ""}>
                 <Link
                   href={`/collections/${collection.slug}/`}
+                  data-cine="lift"
                   className={`group relative flex h-full min-h-[26rem] flex-col justify-end overflow-hidden rounded-xl bg-forest text-ivory shadow-lg shadow-forest-deep/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-forest-deep md:min-h-0 ${
                     wide ? "md:aspect-[21/10]" : "md:aspect-[4/3]"
                   }`}
                 >
                   {wallpaper || photo ? (
                     <div className="absolute inset-0 transition-transform duration-700 group-hover:scale-[1.05] motion-reduce:transition-none">
+                      <div data-cine="pan" className="absolute inset-0">
                       {wallpaper ??
                         (photo ? (
                           <Image
@@ -91,6 +93,7 @@ export function CollectionsGrid({ wallpaperVisual }: { wallpaperVisual?: React.R
                             className="object-cover"
                           />
                         ) : null)}
+                      </div>
                     </div>
                   ) : (
                     <span aria-hidden="true" className="absolute inset-4 border border-brand-gold/50" />
