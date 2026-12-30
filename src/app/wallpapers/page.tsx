@@ -80,7 +80,7 @@ export default async function WallpapersPage({ searchParams }: { searchParams: S
       <BreadcrumbJsonLd items={[{ name: "Wallpaper Designs", path: catalogueUrl() }]} />
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
-      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
+      <section className="relative isolate overflow-hidden bg-brand-navy-dark text-white">
         {hero && (
           <DesignImg
             image={hero.image}
@@ -90,7 +90,7 @@ export default async function WallpapersPage({ searchParams }: { searchParams: S
             className="absolute inset-0 -z-20 h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy-dark/95 via-brand-navy/80 to-brand-navy/25" />
+        <div className="absolute inset-0 -z-10 bg-[#0e1210]/60 md:bg-transparent md:bg-gradient-to-r md:from-[#0e1210]/80 md:via-[#0e1210]/60 md:to-transparent md:to-[78%]" />
         <div className="mx-auto max-w-6xl px-5 pb-8 pt-8 sm:px-8 sm:pb-10 sm:pt-10 lg:pb-12 lg:pt-12">
           <Breadcrumbs tone="dark" items={[{ label: "Wallpaper Designs" }]} />
           <p className="text-[12px] font-black uppercase tracking-[0.2em] text-brand-gold-light">

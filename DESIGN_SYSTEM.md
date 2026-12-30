@@ -5,16 +5,22 @@ second palette or component library.
 
 ## Brand colours
 
-The existing colours are kept. The 3D brief listed slightly different values
-(#0C3A2D / #C5A25D / #F4F0E8); they are visually the same, so the site's own stay.
+The website uses the Sage palette approved by the owner (Phase 2). The printed identity (logo
+pack: emerald #0E3B2E, gold #C6A15B, ivory #F4EFE6) is unchanged, and the logo files keep it.
 
 | Token | Value | Use |
 |---|---|---|
-| `forest` / `forest-deep` | #0E3B2E / #0A2B21 | header, dark sections, panels |
-| `gold` | #C6A15B | lines, fills, text on dark only |
-| `gold-ink` | #7D5F24 | gold text on light surfaces |
-| `ivory` / `ivory-soft` | #F4EFE6 / #FBF8F2 | page and card background |
-| `ink` / `ink-muted` | #14201B / #4D5A53 | text on light |
+| `forest` | #315B4B Sage Forest | header, mobile bottom bar, menu sheet, buttons |
+| `forest-deep` | #26372F Charcoal Green | footer |
+| `gold` | #C6A66B Champagne | lines, fills, icons; text only on charcoal |
+| `gold-ink` | #6F5427 | gold text on light surfaces |
+| `ivory` / `ivory-soft` / `ivory-bright` | #F5F0E7 / #FBF8F2 / #FAF7F1 | page / cards / home hero |
+| `sand` | #DED5C7 | enquiry band, panel side card, dividers |
+| `ink` / `ink-muted` | #26372F / #4D5A53 | text on light |
+
+Champagne text fails contrast on ivory (2.0:1), sand (1.6:1) and sage (3.3:1): use `gold-ink` on
+light surfaces and `ivory` or `brand-gold-light` on sage. Avoid large dark-green areas. WhatsApp
+buttons keep their green.
 
 ## Type
 

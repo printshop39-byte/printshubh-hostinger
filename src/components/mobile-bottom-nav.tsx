@@ -42,7 +42,7 @@ const label = {
 };
 
 const tabClass =
-  "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-2.5 transition active:scale-95 motion-reduce:active:scale-100";
+  "flex min-w-0 flex-1 flex-col items-center justify-center gap-0.5 px-0.5 py-2.5 text-ivory transition active:scale-95 motion-reduce:active:scale-100";
 
 function TabLabel({ icon: Icon, text }: { icon: LucideIcon; text: string }) {
   return (
@@ -67,21 +67,21 @@ export function MobileBottomNav() {
   return (
     <nav
       aria-label="Primary navigation"
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-brand-gold/40 bg-forest pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(10,43,33,0.3)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-brand-gold/40 bg-forest pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgba(38,55,47,0.25)] md:hidden"
     >
       <Link
         href="/"
         aria-current={atHome ? "page" : undefined}
-        className={`${tabClass} ${atHome ? "text-brand-gold" : "text-ivory/85"}`}
+        className={`${tabClass} ${atHome ? "shadow-[inset_0_2px_0_var(--color-gold)] [&_svg]:text-gold" : ""}`}
       >
         <TabLabel icon={Home} text={label.home} />
       </Link>
 
-      <HashLink href="/#collections" className={`${tabClass} text-ivory/85`}>
+      <HashLink href="/#collections" className={tabClass}>
         <TabLabel icon={LayoutGrid} text={label.collections} />
       </HashLink>
 
-      <a href={`tel:${SITE_CONTACT.phoneTel}`} className={`${tabClass} text-ivory/85`}>
+      <a href={`tel:${SITE_CONTACT.phoneTel}`} className={tabClass}>
         <TabLabel icon={Phone} text={label.call} />
       </a>
 
@@ -90,7 +90,7 @@ export function MobileBottomNav() {
         target="_blank"
         rel="noopener noreferrer"
         onClick={() => trackWhatsAppLead()}
-        className={`${tabClass} text-brand-gold`}
+        className={`${tabClass} [&_svg]:text-gold`}
       >
         <TabLabel icon={MessageCircle} text="WhatsApp" />
       </a>

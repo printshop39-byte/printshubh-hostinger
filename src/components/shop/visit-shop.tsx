@@ -67,7 +67,7 @@ export function VisitShop() {
       aria-labelledby="visit-heading"
       className="scroll-mt-24 bg-ivory px-5 pb-8 pt-12 sm:px-8 lg:pt-16"
     >
-      <div className="relative z-10 mx-auto max-w-7xl overflow-hidden rounded-[20px] border border-forest/15 bg-ivory-soft shadow-[0_18px_40px_-20px_rgba(14,59,46,0.35)] lg:grid lg:grid-cols-[0.85fr_1.15fr]">
+      <div className="relative z-10 mx-auto max-w-7xl overflow-hidden rounded-[20px] border border-forest/15 bg-ivory-soft shadow-[0_18px_40px_-20px_rgba(38,55,47,0.35)] lg:grid lg:grid-cols-[0.85fr_1.15fr]">
         {/* Details column */}
         <div className="p-6 sm:p-9">
           <p className="inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-gold">

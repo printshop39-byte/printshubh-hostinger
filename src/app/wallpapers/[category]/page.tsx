@@ -100,7 +100,7 @@ export default async function WallpaperCategoryPage({
       />
 
       {/* Header with the category cover */}
-      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
+      <section className="relative isolate overflow-hidden bg-brand-navy-dark text-white">
         {cover && (
           /* sizes="50vw": the cover is a decorative background under a dark
              gradient, so a smaller file (mobile: 400 px, ~28 KB instead of
@@ -113,7 +113,7 @@ export default async function WallpaperCategoryPage({
             className="absolute inset-0 -z-20 h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 -z-10 bg-gradient-to-r from-brand-navy-dark/95 via-brand-navy/80 to-brand-navy/30" />
+        <div className="absolute inset-0 -z-10 bg-[#0e1210]/60 md:bg-transparent md:bg-gradient-to-r md:from-[#0e1210]/80 md:via-[#0e1210]/60 md:to-transparent md:to-[78%]" />
         <div className="mx-auto max-w-6xl px-5 pb-10 pt-10 sm:px-8 sm:pb-14 sm:pt-12">
           <Breadcrumbs
             tone="dark"

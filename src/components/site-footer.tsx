@@ -103,18 +103,16 @@ export function SiteFooter() {
     <footer
       data-site-footer=""
       data-surface="dark"
-      className="relative bg-forest px-5 pb-6 pt-14 text-ivory sm:px-8"
+      className="relative bg-forest-deep px-5 pb-6 pt-14 text-ivory sm:px-8"
     >
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-2 gap-x-8 gap-y-6 lg:grid-cols-[1.3fr_0.8fr_1fr_1fr_1.2fr] lg:gap-x-10 lg:gap-y-8">
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
-            {/* Same official logo as the header (see SiteHeader). Its backing
-                is the footer's own forest green, so it sits flush. */}
-            {/* eslint-disable-next-line @next/next/no-img-element -- fixed brand asset with three pre-rendered densities */}
+            {/* Same official transparent logo as the header (see SiteHeader). */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- small fixed SVG brand asset */}
             <img
-              src="/brand/header-lockup.png"
-              srcSet="/brand/header-lockup.png 1x, /brand/header-lockup@2x.png 2x, /brand/header-lockup@3x.png 3x"
+              src="/brand/header-lockup-transparent.svg"
               width={237}
               height={44}
               alt="PRINTSHUBH"

@@ -1,23 +1,28 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f4efe6;
-  --foreground: #14201b;
+  --background: #f5f0e7;
+  --foreground: #26372f;
 
   /* PRINTSHUBH design system — Premium Print & Visual Studio.
-   * Forest #0E3B2E · Gold #C6A15B · Ivory #F4EFE6. The old "brand-navy"
-   * tokens are kept by name (113 uses across the site) but now point at the
-   * forest green; the Navy palette is reserved for the CAD / technical
-   * section via --color-technical-navy*. Gold used as TEXT on a light
-   * surface must be --color-gold-ink (5.2:1 on ivory); #C6A15B itself is
-   * for lines, fills and dark surfaces only (5.1:1 on forest). */
-  --color-forest: #0e3b2e;
-  --color-forest-deep: #0a2b21;
-  --color-gold: #c6a15b;
-  --color-gold-ink: #7d5f24;
-  --color-ivory: #f4efe6;
+   * Sage Forest #315B4B · Champagne #C6A66B · Warm Ivory #F5F0E7 · Soft
+   * Sand #DED5C7 · Charcoal Green #26372F. "forest" is the sage (header,
+   * bottom bar, buttons); "forest-deep" is the charcoal (footer). The old
+   * "brand-navy" tokens are kept by name and point at them; the Navy palette
+   * is reserved for the CAD / technical section via --color-technical-navy*.
+   * Gold TEXT on a light surface must be --color-gold-ink (6.2:1 on ivory).
+   * Champagne is for lines, fills and charcoal surfaces (5.4:1); on sage it
+   * is only 3.3:1, so text there uses ivory or brand-gold-light.
+   * The logo files keep their own printed emerald and gold. */
+  --color-forest: #315b4b;
+  --color-forest-deep: #26372f;
+  --color-gold: #c6a66b;
+  --color-gold-ink: #6f5427;
+  --color-ivory: #f5f0e7;
+  --color-ivory-bright: #faf7f1;
+  --color-sand: #ded5c7;
   --color-ivory-soft: #fbf8f2;
-  --color-ink: #14201b;
+  --color-ink: #26372f;
   --color-ink-muted: #4d5a53;
   --color-technical-navy: #183153;
   --color-technical-navy-dark: #0f2140;
@@ -31,7 +36,7 @@
   /* Radii + borders */
   --radius-card: 16px;
   --radius-control: 10px;
-  --border-hairline: 1px solid rgba(14, 59, 46, 0.14);
+  --border-hairline: 1px solid rgba(38, 55, 47, 0.14);
 
   /* Containers */
   --container-wide: 80rem;
@@ -39,7 +44,7 @@
   --container-reading: 42rem;
 
   /* Depth + motion (header and navigation panel) */
-  --shadow-panel: 0 24px 48px rgba(5, 24, 17, 0.45);
+  --shadow-panel: 0 24px 48px rgba(38, 55, 47, 0.28);
   --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Section rhythm (8px system) */
@@ -56,6 +61,8 @@
   --color-gold-ink: var(--color-gold-ink);
   --color-ivory: var(--color-ivory);
   --color-ivory-soft: var(--color-ivory-soft);
+  --color-ivory-bright: var(--color-ivory-bright);
+  --color-sand: var(--color-sand);
   --color-ink: var(--color-ink);
   --color-ink-muted: var(--color-ink-muted);
   --color-technical-navy: var(--color-technical-navy);
@@ -116,8 +123,8 @@ header[data-site-chrome]:has([role="dialog"]) {
 }
 
 ::selection {
-  background: rgba(198, 161, 91, 0.35);
-  color: #0e3b2e;
+  background: rgba(198, 166, 107, 0.35);
+  color: #26372f;
 }
 
 /* ══════════════════════════════════════════════════════════════════════
@@ -273,7 +280,7 @@ body:has([data-site-chrome]) .hover\:bg-green-700:hover {
     color: var(--color-forest-deep);
   }
   .btn-primary:hover {
-    background: #d3b273;
+    background: #d2b47c;
   }
   .btn-forest {
     background: var(--color-forest);
@@ -283,20 +290,20 @@ body:has([data-site-chrome]) .hover\:bg-green-700:hover {
     background: var(--color-forest-deep);
   }
   .btn-secondary {
-    border-color: rgba(14, 59, 46, 0.35);
+    border-color: rgba(49, 91, 75, 0.4);
     color: var(--color-forest);
     background: transparent;
   }
   .btn-secondary:hover {
-    background: rgba(14, 59, 46, 0.06);
+    background: rgba(49, 91, 75, 0.06);
   }
   .btn-on-dark {
-    border-color: rgba(244, 239, 230, 0.4);
+    border-color: rgba(245, 240, 231, 0.4);
     color: var(--color-ivory);
     background: transparent;
   }
   .btn-on-dark:hover {
-    background: rgba(244, 239, 230, 0.1);
+    background: rgba(245, 240, 231, 0.1);
   }
   .btn:focus-visible {
     outline: 2px solid var(--color-gold);
@@ -970,7 +977,7 @@ body:has(#visit) footer[data-site-footer] {
    bar does not cover in the footer colour, so no pale strip shows under it. */
 @media (max-width: 767.98px) {
   footer[data-site-footer] {
-    box-shadow: 0 1.5rem 0 var(--color-forest);
+    box-shadow: 0 1.5rem 0 var(--color-forest-deep);
   }
 }
 
@@ -979,16 +986,16 @@ body:has(#visit) footer[data-site-footer] {
    bytes and scales to any viewport without a second asset. */
 .ps-hero-wash {
   background:
-    radial-gradient(60% 55% at 82% 12%, rgba(198, 161, 91, 0.12), transparent 70%),
-    radial-gradient(50% 50% at 8% 88%, rgba(14, 59, 46, 0.06), transparent 70%),
-    linear-gradient(180deg, #fbf8f2 0%, #f4efe6 100%);
+    radial-gradient(60% 55% at 82% 12%, rgba(198, 166, 107, 0.12), transparent 70%),
+    radial-gradient(50% 50% at 8% 88%, rgba(49, 91, 75, 0.06), transparent 70%),
+    linear-gradient(180deg, #fbf8f2 0%, #f5f0e7 100%);
 }
 
 /* Faint paper grid — the "printing desk" texture under the hero visual. */
 .ps-paper-grid {
   background-image:
-    linear-gradient(rgba(14, 59, 46, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(14, 59, 46, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(49, 91, 75, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(49, 91, 75, 0.06) 1px, transparent 1px);
   background-size: 26px 26px;
 }
 
@@ -997,10 +1004,10 @@ body:has(#visit) footer[data-site-footer] {
   background: rgba(251, 248, 242, 0.88);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(14, 59, 46, 0.14);
+  border: 1px solid rgba(38, 55, 47, 0.14);
   box-shadow:
-    0 1px 2px rgba(14, 59, 46, 0.05),
-    0 12px 32px -12px rgba(14, 59, 46, 0.2);
+    0 1px 2px rgba(38, 55, 47, 0.05),
+    0 12px 32px -12px rgba(38, 55, 47, 0.2);
 }
 
 @media (prefers-reduced-motion: reduce) {

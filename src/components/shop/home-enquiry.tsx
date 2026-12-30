@@ -61,11 +61,11 @@ export function HomeEnquiry() {
     <section
       id="enquiry"
       aria-labelledby="enquiry-heading"
-      className="scroll-mt-20 border-t border-brand-gold/60 bg-brand-navy px-5 py-10 text-white sm:px-8 sm:py-14 lg:py-16"
+      className="scroll-mt-20 border-t border-brand-gold/60 bg-sand px-5 py-10 text-ink sm:px-8 sm:py-14 lg:py-16"
     >
       <div className="mx-auto max-w-7xl">
         <div>
-          <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-gold-light">
+          <p className="flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-gold-ink">
             <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
             {tx.eyebrow}
           </p>
@@ -75,7 +75,7 @@ export function HomeEnquiry() {
           >
             {tx.heading}
           </h2>
-          <p className="mt-5 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+          <p className="mt-5 max-w-xl text-base leading-7 text-ink sm:text-lg sm:leading-8">
             {tx.body}
           </p>
 
@@ -92,21 +92,21 @@ export function HomeEnquiry() {
                   service_key: "enquiry",
                 });
               }}
-              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-ivory px-6 text-base font-black text-forest transition hover:bg-white sm:w-auto motion-reduce:transition-none"
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl bg-green-600 px-6 text-base font-black text-white transition hover:bg-green-700 sm:w-auto motion-reduce:transition-none"
             >
-              <MessageCircle className="size-5 text-[#128c4a]" aria-hidden="true" />
+              <MessageCircle className="size-5" aria-hidden="true" />
               {tx.whatsapp}
             </a>
             <a
               href={`tel:+${WHATSAPP_NUMBER}`}
-              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl border border-white/30 px-6 text-base font-black text-white transition hover:bg-white/10 sm:w-auto motion-reduce:transition-none"
+              className="inline-flex min-h-[52px] w-full items-center justify-center gap-2.5 rounded-xl border border-forest px-6 text-base font-black text-ink transition hover:bg-forest/5 sm:w-auto motion-reduce:transition-none"
             >
               <Phone className="size-5" aria-hidden="true" />
               {tx.call} {WHATSAPP_DISPLAY}
             </a>
           </div>
           {hours ? (
-            <p className="mt-3 text-sm font-semibold text-slate-400">
+            <p className="mt-3 text-sm font-semibold text-ink">
               {hours.days.en}, {hours.time.en}
             </p>
           ) : null}
