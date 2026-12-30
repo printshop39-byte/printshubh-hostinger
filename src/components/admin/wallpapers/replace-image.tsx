@@ -148,7 +148,7 @@ export function ReplaceImage({
                 // eslint-disable-next-line @next/next/no-img-element -- admin review of the stored preview
                 <img src={currentSrc} alt={currentAlt} className="mt-1 aspect-video w-full rounded-md border border-slate-200 object-cover" />
               ) : (
-                <div className="mt-1 grid aspect-video w-full place-items-center rounded-md border border-slate-200 bg-slate-100 text-[11px] font-bold text-slate-400">no image</div>
+                <div className="mt-1 grid aspect-video w-full place-items-center rounded-md border border-slate-200 bg-slate-100 text-[11px] font-bold text-slate-600">no image</div>
               )}
             </figure>
             <figure>
