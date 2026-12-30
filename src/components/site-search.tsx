@@ -164,7 +164,7 @@ export function SiteSearch() {
           setOpen(true);
         }}
         aria-label={searchLabel}
-        className="inline-flex size-11 items-center justify-center rounded-lg border border-ivory/35 text-ivory transition hover:border-brand-gold hover:text-brand-gold"
+        className="inline-flex size-11 items-center justify-center rounded-lg border border-ivory/35 text-ivory transition hover:border-brand-gold hover:text-brand-gold-light"
       >
         <Search className="size-[18px]" aria-hidden="true" />
       </button>

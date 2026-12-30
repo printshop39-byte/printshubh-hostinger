@@ -38,7 +38,7 @@ function Tile({
   return (
     <Link
       href={designUrl(design.categorySlug, design.id)}
-      className={`group relative block overflow-hidden rounded-xl bg-brand-gold-light shadow-lg shadow-black/30 ring-1 ring-brand-gold/50 transition hover:ring-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${className}`}
+      className={`group relative block overflow-hidden rounded-xl bg-brand-gold-light shadow-lg shadow-forest-deep/15 ring-1 ring-brand-gold/50 transition hover:ring-brand-gold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold ${className}`}
     >
       <div className="aspect-[16/10]">
         <DesignImg
@@ -64,11 +64,11 @@ export function HeroCollage({ designs }: { designs: PublicDesign[] }) {
         {b && <Tile design={b} sizes="(min-width:1024px) 22vw, 50vw" />}
         {c && <Tile design={c} sizes="(min-width:1024px) 22vw, 50vw" />}
       </div>
-      <p className="mt-2 flex flex-wrap items-center justify-between gap-x-4 text-[11px] leading-4 text-slate-400">
+      <p className="mt-2 flex flex-wrap items-center justify-between gap-x-4 text-[11px] leading-4 text-ink-muted max-sm:px-3">
         <span>AI-assisted design previews from the PRINTSHUBH catalogue, including Madhubani-inspired and Pichwai-inspired designs.</span>
         <Link
           href={catalogueUrl()}
-          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[12px] font-black text-brand-gold-light transition hover:text-white"
+          className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 text-[12px] font-black text-gold-ink transition hover:text-ink"
         >
           Browse all designs
           <ArrowRight className="size-3.5" aria-hidden="true" />

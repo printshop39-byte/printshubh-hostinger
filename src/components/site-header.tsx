@@ -65,10 +65,10 @@ const menuLabel: string = "Menu";
 const moreLabel: string = "More";
 
 const desktopLink =
-  "relative inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold transition after:absolute after:bottom-2.5 after:left-0 after:h-[2px] after:bg-brand-gold after:transition-all after:duration-300 hover:text-brand-gold hover:after:w-full motion-reduce:after:transition-none";
+  "relative inline-flex min-h-[44px] items-center gap-1 text-[14px] font-semibold transition after:absolute after:bottom-2.5 after:left-0 after:h-[2px] after:bg-brand-gold after:transition-all after:duration-300 hover:text-brand-gold-light hover:after:w-full motion-reduce:after:transition-none";
 const sheetLink =
-  "flex min-h-[56px] items-center font-display text-[19px] font-normal text-ivory transition active:text-brand-gold";
-const linkState = (active: boolean) => (active ? "text-brand-gold after:w-full" : "text-ivory after:w-0");
+  "flex min-h-[56px] items-center font-display text-[19px] font-normal text-ivory transition active:text-brand-gold-light";
+const linkState = (active: boolean) => (active ? "text-brand-gold-light after:w-full" : "text-ivory after:w-0");
 
 /* Desktop list of the collections, with the design catalogue beside it. */
 function CollectionsPanel({
@@ -83,7 +83,7 @@ function CollectionsPanel({
   return (
     <div
       id="collections-panel"
-      className={`absolute inset-x-4 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-b-2xl border border-t-0 border-brand-gold/40 bg-forest-deep shadow-[var(--shadow-panel)] transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-luxury)] motion-reduce:transition-none sm:inset-x-8 ${
+      className={`absolute inset-x-4 top-full max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-b-2xl border border-t-0 border-brand-gold/40 bg-ivory text-ink shadow-[var(--shadow-panel)] transition-[opacity,transform,visibility] duration-300 ease-[var(--ease-luxury)] motion-reduce:transition-none sm:inset-x-8 ${
         open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-2 opacity-0"
       }`}
     >
@@ -98,23 +98,23 @@ function CollectionsPanel({
                   href={href}
                   onClick={onNavigate}
                   aria-current={current ? "page" : undefined}
-                  className="group block rounded-lg border border-transparent px-3 py-2.5 transition hover:border-brand-gold/40 hover:bg-forest"
+                  className="group block rounded-lg border border-transparent px-3 py-2.5 transition hover:border-brand-gold/40 hover:bg-sand"
                 >
                   <span
-                    className={`block font-display text-[18px] group-hover:text-brand-gold ${current ? "text-brand-gold" : "text-ivory"}`}
+                    className={`block font-display text-[18px] group-hover:text-forest ${current ? "text-gold-ink" : "text-ink"}`}
                   >
                     {c.shortTitle.en}
                   </span>
-                  <span className="mt-0.5 block text-[13px] leading-snug text-ivory/70">{c.tagline.en}</span>
+                  <span className="mt-0.5 block text-[13px] leading-snug text-ink-muted">{c.tagline.en}</span>
                 </Link>
               </li>
             );
           })}
         </ul>
 
-        <div className="flex flex-col rounded-xl border border-brand-gold/30 bg-forest p-5">
-          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-gold">Design catalogue</p>
-          <p className="mt-2 text-[14px] leading-relaxed text-ivory/80">
+        <div className="flex flex-col rounded-xl border border-brand-gold/30 bg-sand p-5">
+          <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-ink">Design catalogue</p>
+          <p className="mt-2 text-[14px] leading-relaxed text-ink">
             Browse wallpaper designs by style, then ask for your wall size.
           </p>
           <Link href="/wallpapers" onClick={onNavigate} className="btn btn-primary mt-4">
@@ -124,11 +124,11 @@ function CollectionsPanel({
           <HashLink
             href="/#collections"
             onClick={onNavigate}
-            className="mt-2 inline-flex min-h-[44px] items-center text-[13.5px] font-semibold text-ivory hover:text-brand-gold"
+            className="mt-2 inline-flex min-h-[44px] items-center text-[13.5px] font-semibold text-ink hover:text-forest"
           >
             All collections
           </HashLink>
-          <p className="mt-auto border-t border-ivory/15 pt-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-gold">
+          <p className="mt-auto border-t border-ink/15 pt-3 text-[12px] font-semibold uppercase tracking-[0.18em] text-gold-ink">
             At the counter
           </p>
           <ul className="mt-1">
@@ -137,7 +137,7 @@ function CollectionsPanel({
                 <Link
                   href={item.href}
                   onClick={onNavigate}
-                  className="flex min-h-[32px] items-center text-[13.5px] text-ivory/85 hover:text-brand-gold"
+                  className="flex min-h-[32px] items-center text-[13.5px] text-ink hover:text-forest"
                 >
                   {item.label}
                 </Link>
@@ -301,7 +301,7 @@ export function SiteHeader() {
           ? // backdrop-filter makes the header the containing block of the position:fixed
             // menu sheet inside it (the sheet would shrink to the header), so it is dropped
             // while the menu is open.
-            `border-brand-gold/60 bg-forest/95 shadow-[0_6px_24px_rgba(10,43,33,0.35)]${open ? "" : " backdrop-blur-xl"}`
+            `border-brand-gold/60 bg-forest/95 shadow-[0_6px_24px_rgba(38,55,47,0.3)]${open ? "" : " backdrop-blur-xl"}`
           : "border-brand-gold/35 bg-forest"
       }`}
     >
@@ -316,14 +316,13 @@ export function SiteHeader() {
           className="flex min-h-[44px] min-w-0 items-center gap-2 sm:gap-2.5"
           onClick={() => setOpen(false)}
         >
-          {/* Official PRINTSHUBH logo: the supplied emblem and wordmark on the brand
-              green, pre-rendered at 1x / 2x / 3x so it stays sharp on every
-              screen. Its width/height attributes reserve the exact space (no
-              layout shift); the height classes only scale it uniformly. */}
-          {/* eslint-disable-next-line @next/next/no-img-element -- fixed brand asset with three pre-rendered densities */}
+          {/* Official PRINTSHUBH logo: the supplied emblem and wordmark, transparent,
+              composed from the owner's vector files (printed colours unchanged).
+              Its width/height attributes reserve the exact space (no layout
+              shift); the height classes only scale it uniformly. */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- small fixed SVG brand asset */}
           <img
-            src="/brand/header-lockup.png"
-            srcSet="/brand/header-lockup.png 1x, /brand/header-lockup@2x.png 2x, /brand/header-lockup@3x.png 3x"
+            src="/brand/header-lockup-transparent.svg"
             width={237}
             height={44}
             alt="PRINTSHUBH"
@@ -406,7 +405,7 @@ export function SiteHeader() {
             aria-label={menuLabel}
             aria-expanded={open}
             aria-controls="mobile-nav"
-            className="inline-flex size-11 items-center justify-center rounded-lg border border-ivory/35 text-ivory transition hover:border-brand-gold hover:text-brand-gold lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-lg border border-ivory/35 text-ivory transition hover:border-brand-gold hover:text-brand-gold-light lg:hidden"
           >
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -438,7 +437,7 @@ export function SiteHeader() {
                     <summary className={`${sheetLink} cursor-pointer list-none justify-between [&::-webkit-details-marker]:hidden`}>
                       {item.label}
                       <ChevronDown
-                        className="size-5 text-brand-gold transition-transform group-open:rotate-180 motion-reduce:transition-none"
+                        className="size-5 text-brand-gold-light transition-transform group-open:rotate-180 motion-reduce:transition-none"
                         aria-hidden="true"
                       />
                     </summary>
@@ -448,7 +447,7 @@ export function SiteHeader() {
                           <Link
                             href={`/collections/${c.slug}`}
                             onClick={() => setOpen(false)}
-                            className="flex min-h-[44px] items-center pl-3 text-[15px] font-medium text-ivory/85 transition active:text-brand-gold"
+                            className="flex min-h-[44px] items-center pl-3 text-[15px] font-medium text-ivory/85 transition active:text-brand-gold-light"
                           >
                             {c.shortTitle.en}
                           </Link>
@@ -458,7 +457,7 @@ export function SiteHeader() {
                         <HashLink
                           href={item.href}
                           onClick={() => setOpen(false)}
-                          className="flex min-h-[44px] items-center gap-2 pl-3 text-[14px] font-semibold text-brand-gold"
+                          className="flex min-h-[44px] items-center gap-2 pl-3 text-[14px] font-semibold text-brand-gold-light"
                         >
                           All collections
                           <ArrowRight className="size-4" aria-hidden="true" />
@@ -480,7 +479,7 @@ export function SiteHeader() {
             ))}
           </ul>
 
-          <p className="mt-7 text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-gold">
+          <p className="mt-7 text-[12px] font-semibold uppercase tracking-[0.18em] text-brand-gold-light">
             {moreLabel}
           </p>
           <ul className="mt-2 flex flex-wrap gap-2">

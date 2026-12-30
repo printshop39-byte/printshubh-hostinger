@@ -63,9 +63,9 @@ const copy: {
 };
 
 const PRIMARY =
-  "ps-enter inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-brand-cream px-6 text-base font-black text-brand-navy transition hover:bg-white sm:w-auto motion-reduce:transform-none";
+  "ps-enter inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-forest px-6 text-base font-black text-white transition hover:bg-forest-deep sm:w-auto motion-reduce:transform-none";
 const SECONDARY =
-  "ps-enter inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-white/30 px-6 text-base font-black text-white transition hover:bg-white/10 sm:w-auto motion-reduce:transform-none";
+  "ps-enter inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl border border-forest px-6 text-base font-black text-ink transition hover:bg-forest/5 sm:w-auto motion-reduce:transform-none";
 
 export function ShopHero({ collage }: { collage?: React.ReactNode }) {
   const tx = copy;
@@ -81,7 +81,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
 
   const text = (
         <div>
-          <p className="ps-enter flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-brand-gold-light">
+          <p className="ps-enter flex items-center gap-3 text-[12px] font-black uppercase tracking-[0.2em] text-gold-ink">
             <span aria-hidden="true" className="h-px w-8 bg-brand-gold" />
             {tx.eyebrow}
           </p>
@@ -91,18 +91,18 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
             style={{ "--ps-delay": "60ms" } as React.CSSProperties}
           >
             {tx.headlineStart}
-            <span className="mt-1 block text-brand-gold">{tx.headlineAccent}</span>
+            <span className="mt-1 block text-gold-ink">{tx.headlineAccent}</span>
           </h1>
 
           <p
-            className="ps-enter mt-6 max-w-2xl text-balance text-2xl font-extrabold leading-snug text-white sm:text-3xl"
+            className="ps-enter mt-6 max-w-2xl text-balance text-2xl font-extrabold leading-snug text-ink sm:text-3xl"
             style={{ "--ps-delay": "110ms" } as React.CSSProperties}
           >
             {tx.tagline}
           </p>
 
           <p
-            className="ps-enter mt-4 max-w-xl text-base leading-7 text-slate-300 sm:text-lg sm:leading-8"
+            className="ps-enter mt-4 max-w-xl text-base leading-7 text-ink sm:text-lg sm:leading-8"
             style={{ "--ps-delay": "160ms" } as React.CSSProperties}
           >
             {tx.support}
@@ -117,7 +117,7 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
               <ArrowRight className="size-4" aria-hidden="true" />
             </HashLink>
             <HashLink href="/#cad-prints" onClick={() => track("cad")} className={SECONDARY}>
-              <Ruler className="size-5 text-brand-gold-light" aria-hidden="true" />
+              <Ruler className="size-5 text-gold-ink" aria-hidden="true" />
               {tx.secondary}
             </HashLink>
           </div>
@@ -128,8 +128,8 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
         <dl
           className={
             hasCollage
-              ? "mt-10 grid grid-cols-3 border-t border-white/15 pt-6 lg:mt-12"
-              : "grid grid-cols-3 border-t border-white/15 pt-6 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
+              ? "mt-10 grid grid-cols-3 border-t border-sand pt-6 lg:mt-12"
+              : "grid grid-cols-3 border-t border-sand pt-6 lg:grid-cols-1 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0"
           }
         >
           {tx.facts.map((fact, i) => (
@@ -137,22 +137,22 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
               key={fact.kicker}
               className={
                 hasCollage
-                  ? `pr-3 ${i > 0 ? "lg:border-l lg:border-white/15 lg:pl-8" : ""}`
-                  : `pr-3 lg:pr-0 ${i > 0 ? "lg:border-t lg:border-white/15" : ""} lg:py-7`
+                  ? `pr-3 ${i > 0 ? "lg:border-l lg:border-sand lg:pl-8" : ""}`
+                  : `pr-3 lg:pr-0 ${i > 0 ? "lg:border-t lg:border-sand" : ""} lg:py-7`
               }
             >
-              <dt className="text-[11px] font-black uppercase tracking-[0.06em] text-brand-gold-light min-[360px]:tracking-[0.16em]">
+              <dt className="text-[11px] font-black uppercase tracking-[0.06em] text-gold-ink min-[360px]:tracking-[0.16em]">
                 {fact.kicker}
               </dt>
               <dd className="mt-1">
                 <span
-                  className={`block text-[2rem] font-black leading-none tracking-tight text-white sm:text-4xl ${
+                  className={`block text-[2rem] font-black leading-none tracking-tight text-ink sm:text-4xl ${
                     hasCollage ? "lg:text-5xl" : "lg:text-6xl"
                   }`}
                 >
                   {fact.value}
                 </span>
-                <span className="mt-2 block text-[12px] font-semibold leading-4 text-slate-300 sm:text-sm">
+                <span className="mt-2 block text-[12px] font-semibold leading-4 text-ink-muted sm:text-sm">
                   {fact.note}
                 </span>
               </dd>
@@ -162,15 +162,15 @@ export function ShopHero({ collage }: { collage?: React.ReactNode }) {
   );
 
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-brand-navy text-white">
+    <section id="top" className="relative isolate overflow-hidden bg-ivory-bright text-ink">
       <div aria-hidden="true" className="absolute inset-x-0 top-0 h-px bg-brand-gold/60" />
 
       {hasCollage ? (
-        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-14 lg:pb-12 lg:pt-16">
-          <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14">
+        <div className="relative mx-auto max-w-7xl px-5 pb-12 pt-10 sm:px-8 sm:pb-14 sm:pt-14 lg:pb-12 lg:pt-16 min-[75rem]:max-w-[90rem]">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_.95fr] lg:items-center lg:gap-14 min-[75rem]:grid-cols-[minmax(532px,.8fr)_minmax(0,1.2fr)]">
             {text}
             {/* Below the buttons on phones and tablets, beside the text on desktop. */}
-            <div>{collage}</div>
+            <div className="max-sm:-mx-3">{collage}</div>
           </div>
           {facts}
         </div>
